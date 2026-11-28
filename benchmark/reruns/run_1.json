@@ -1,0 +1,1512 @@
+{
+  "run_index": 1,
+  "started_at": "2026-11-28T19:30:37.514437+00:00",
+  "finished_at": "2026-11-28T19:40:12.206307+00:00",
+  "wall_time_s": 574.7,
+  "model": "openai/gpt-4o-2024-08-06",
+  "llm_temperature": 0,
+  "temperature_note": "config.LLM_TEMPERATURE set to 0 at runtime by run_reruns.py; the planner and the judge share this setting.",
+  "project_id": 1,
+  "records": [
+    {
+      "query_id": "Q1",
+      "question": "How does the application initialize?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information about the application's initialization process. They focus on query processing and search functionalities, which are unrelated to application initialization.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 15022.3,
+      "recorded_at": "2026-11-28T19:30:52.536807+00:00"
+    },
+    {
+      "query_id": "Q2",
+      "question": "What does the process_query function do?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunk for 'process_query' is incomplete and cuts off before providing detailed information about what the function does. It only provides a brief description of its purpose without any specifics on its implementation or the steps involved.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7786.7,
+      "recorded_at": "2026-11-28T19:31:00.323681+00:00"
+    },
+    {
+      "query_id": "Q3",
+      "question": "How does the self-correction loop work end-to-end?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some insight into the components involved in the self-correction loop, such as query reformulation and retry attempts. However, they lack a comprehensive end-to-end explanation of how the self-correction loop operates, including how these components interact and the overall flow of the process.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8284.4,
+      "recorded_at": "2026-11-28T19:31:08.608254+00:00"
+    },
+    {
+      "query_id": "Q4",
+      "question": "What port does the Flask server run on?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the default port on which a Flask server runs. They include unrelated code snippets and setup instructions but do not address the specific question about Flask's default port.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6861.2,
+      "recorded_at": "2026-11-28T19:31:15.469544+00:00"
+    },
+    {
+      "query_id": "Q5",
+      "question": "How does the ingestion pipeline work?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some insight into the components and functions involved in the ingestion pipeline, such as the architecture and specific functions like process_query and execute_retrieval. However, they lack a comprehensive overview of how these components interact and the overall flow of the pipeline. Key details about the orchestration and integration of these components are missing.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7050.8,
+      "recorded_at": "2026-11-28T19:31:22.520434+00:00"
+    },
+    {
+      "query_id": "Q6",
+      "question": "Where is QUALITY_THRESHOLD defined and what is its value?",
+      "category": "Identifier",
+      "strategy": "dense",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the definition or value of QUALITY_THRESHOLD. None of the chunks mention this variable or provide context related to it.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6701.7,
+      "recorded_at": "2026-11-28T19:31:29.222231+00:00"
+    },
+    {
+      "query_id": "Q7",
+      "question": "What dependencies does the project use?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the project's dependencies. They are related to different functionalities of the project but do not address the question about dependencies.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8015.1,
+      "recorded_at": "2026-11-28T19:31:37.237473+00:00"
+    },
+    {
+      "query_id": "Q8",
+      "question": "How are errors handled in the API routes?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information on how errors are handled in the API routes. They mostly describe functions related to querying and searching, without any mention of error handling mechanisms.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7847.7,
+      "recorded_at": "2026-11-28T19:31:45.085276+00:00"
+    },
+    {
+      "query_id": "Q9",
+      "question": "What does the check_hallucination function do?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide a partial understanding of the check_hallucination function. Chunk 0 gives a brief description of its purpose and return values, but it is incomplete and lacks implementation details. Other chunks mention related concepts but do not add substantial information about the function itself.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        4.176,
+        1.0
+      ],
+      "latency_ms": 7841.0,
+      "recorded_at": "2026-11-28T19:31:52.926456+00:00"
+    },
+    {
+      "query_id": "Q10",
+      "question": "How does the agent state graph execute its nodes?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about individual nodes within the agent state graph, such as 'plan_query_node', 'retrieve_node', and 'select_tools_node'. However, they do not explain how the state graph executes these nodes in sequence or how the overall execution flow is managed. Key information about the execution process of the state graph is missing.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7637.6,
+      "recorded_at": "2026-11-28T19:32:00.564190+00:00"
+    },
+    {
+      "query_id": "Q11",
+      "question": "List all class definitions and their purposes",
+      "category": "Broad",
+      "strategy": "dense",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide a list of class definitions or their purposes. They contain functions related to parsing and extracting class information but do not directly answer the question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8126.2,
+      "recorded_at": "2026-11-28T19:32:08.690520+00:00"
+    },
+    {
+      "query_id": "Q12",
+      "question": "What embedding model is used?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide sufficient information to answer the developer's question. Chunks 0 and 1 clearly indicate that the embedding model used is 'all-MiniLM-L6-v2', which is fine-tuned for specific tasks. This directly addresses the question about the embedding model being used.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        10.0,
+        1.0
+      ],
+      "latency_ms": 7771.7,
+      "recorded_at": "2026-11-28T19:32:16.462389+00:00"
+    },
+    {
+      "query_id": "Q13",
+      "question": "How is the database connection managed?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear understanding of how the database connection is managed. Chunk 0 describes a context manager for handling connections, and Chunk 1 shows a function that establishes a connection with specific settings. These chunks together give a comprehensive view of the connection management process.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6351.6,
+      "recorded_at": "2026-11-28T19:32:22.814125+00:00"
+    },
+    {
+      "query_id": "Q14",
+      "question": "What does the tokenize function return?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunk related to the 'tokenize' function is incomplete and does not provide the full implementation or return value of the function. The other chunks are unrelated to the question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6366.2,
+      "recorded_at": "2026-11-28T19:32:29.180481+00:00"
+    },
+    {
+      "query_id": "Q15",
+      "question": "How do the ChromaDB and NumPy vector store backends differ?",
+      "category": "Comparative",
+      "strategy": "dense",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about the ChromaDB and NumPy vector store backends, such as their purpose and basic setup. However, they lack detailed differences in functionality, performance, and use cases between the two backends.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "latency_ms": 7915.5,
+      "recorded_at": "2026-11-28T19:32:37.096134+00:00"
+    },
+    {
+      "query_id": "Q16",
+      "question": "Does this codebase implement rate limiting?",
+      "category": "Negation",
+      "strategy": "dense",
+      "quality_score": 0.7,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunk 0 contains a function named 'rate_limit' which suggests that the codebase implements rate limiting. The function description and logic indicate it is designed to limit the number of requests from a specific IP address within a given time window.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7104.7,
+      "recorded_at": "2026-11-28T19:32:44.201011+00:00"
+    },
+    {
+      "query_id": "Q17",
+      "question": "What happens when the OpenRouter API call fails?",
+      "category": "Error path",
+      "strategy": "dense",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information about what happens when an OpenRouter API call fails. They include function definitions and configuration details but lack error handling or failure response information.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7573.2,
+      "recorded_at": "2026-11-28T19:32:51.774376+00:00"
+    },
+    {
+      "query_id": "Q18",
+      "question": "How are configuration values and environment variables loaded?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information related to loading configuration values or environment variables. They are unrelated to the developer's question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7936.2,
+      "recorded_at": "2026-11-28T19:32:59.710665+00:00"
+    },
+    {
+      "query_id": "Q19",
+      "question": "What testing or evaluation framework is used?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide information about an evaluation benchmark script (eval_benchmark.py) that systematically compares retrieval strategies and reports metrics such as precision, recall, faithfulness, and latency. This directly answers the question about the testing or evaluation framework used.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7023.6,
+      "recorded_at": "2026-11-28T19:33:06.734417+00:00"
+    },
+    {
+      "query_id": "Q20",
+      "question": "How does file upload validation work?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information related to file upload validation. They cover topics such as file management, searching in files, ingesting ZIP files, record validation, and query planning, none of which address the question about file upload validation.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8473.3,
+      "recorded_at": "2026-11-28T19:33:15.207862+00:00"
+    },
+    {
+      "query_id": "Q21",
+      "question": "What is the purpose of the core module?",
+      "category": "Broad",
+      "strategy": "dense",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide a clear explanation of the purpose of the core module. They mention components like vector_store, bm25_search, and reranker, but do not describe the overall purpose or functionality of the core module.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6801.5,
+      "recorded_at": "2026-11-28T19:33:22.009533+00:00"
+    },
+    {
+      "query_id": "Q22",
+      "question": "How are the database schema and tables created?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about creating database schemas or tables. They are unrelated to the question about database schema and table creation.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7270.0,
+      "recorded_at": "2026-11-28T19:33:29.279638+00:00"
+    },
+    {
+      "query_id": "Q23",
+      "question": "Does the project have WebSocket support?",
+      "category": "Negation",
+      "strategy": "dense",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information related to WebSocket support in the project. They are focused on search functionalities and API usage, which are unrelated to the developer's question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7360.6,
+      "recorded_at": "2026-11-28T19:33:36.640343+00:00"
+    },
+    {
+      "query_id": "Q24",
+      "question": "What does the rerank function do?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear explanation of the rerank function, including its purpose, method of operation, and fallback mechanism. The function is described as re-ranking retrieved chunks using cross-encoder relevance scoring, with a fallback to LLM-based scoring if necessary. This information is sufficient to understand the function's role and operation.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        3.363,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8170.0,
+      "recorded_at": "2026-11-28T19:33:44.810451+00:00"
+    },
+    {
+      "query_id": "Q25",
+      "question": "How does the web enrichment fallback chain work?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear explanation of the web enrichment fallback chain. They describe the process of using the Parallel System API for web search and content extraction, followed by an LLM-based fallback using OpenRouter. This aligns with the question about how the web enrichment fallback chain works.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8803.7,
+      "recorded_at": "2026-11-28T19:33:53.614285+00:00"
+    },
+    {
+      "query_id": "Q1",
+      "question": "How does the application initialize?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information about the initialization process of the application. They either describe unrelated applications or contain irrelevant code snippets.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8317.8,
+      "recorded_at": "2026-11-28T19:34:01.932255+00:00"
+    },
+    {
+      "query_id": "Q2",
+      "question": "What does the process_query function do?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunk provides a partial description of the 'process_query' function, mentioning its purpose and some parameters, but it is incomplete and lacks details on the function's implementation and output.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6839.5,
+      "recorded_at": "2026-11-28T19:34:08.771892+00:00"
+    },
+    {
+      "query_id": "Q3",
+      "question": "How does the self-correction loop work end-to-end?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide a partial understanding of the self-correction loop, mentioning its role in evaluating retrieval quality and retrying if needed. However, they lack detailed information on how the loop operates end-to-end, such as specific steps, conditions, and interactions between components.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6821.1,
+      "recorded_at": "2026-11-28T19:34:15.593225+00:00"
+    },
+    {
+      "query_id": "Q4",
+      "question": "What port does the Flask server run on?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the default port on which a Flask server runs. They are unrelated to the question about Flask's default port.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6478.8,
+      "recorded_at": "2026-11-28T19:34:22.072159+00:00"
+    },
+    {
+      "query_id": "Q5",
+      "question": "How does the ingestion pipeline work?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about components and functions related to a pipeline, but they do not explain how the ingestion pipeline specifically works. Key details about the ingestion process, data flow, and specific steps involved are missing.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7756.2,
+      "recorded_at": "2026-11-28T19:34:29.828471+00:00"
+    },
+    {
+      "query_id": "Q6",
+      "question": "Where is QUALITY_THRESHOLD defined and what is its value?",
+      "category": "Identifier",
+      "strategy": "bm25",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the definition or value of QUALITY_THRESHOLD. They are unrelated to the query.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8395.7,
+      "recorded_at": "2026-11-28T19:34:38.224354+00:00"
+    },
+    {
+      "query_id": "Q7",
+      "question": "What dependencies does the project use?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the project's dependencies. They are related to file searching and command-line interface setup, which are irrelevant to the question about dependencies.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7988.8,
+      "recorded_at": "2026-11-28T19:34:46.213273+00:00"
+    },
+    {
+      "query_id": "Q8",
+      "question": "How are errors handled in the API routes?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide specific information about error handling in API routes. They include some try-catch blocks, but these are not directly related to API routes or their error handling mechanisms.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7773.9,
+      "recorded_at": "2026-11-28T19:34:53.987299+00:00"
+    },
+    {
+      "query_id": "Q9",
+      "question": "What does the check_hallucination function do?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide a partial definition of the check_hallucination function, indicating its purpose to verify claims in a response against a context. However, the full implementation details and the complete return structure are missing, which are crucial for a comprehensive understanding.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        4.176,
+        1.0
+      ],
+      "latency_ms": 7681.7,
+      "recorded_at": "2026-11-28T19:35:01.669201+00:00"
+    },
+    {
+      "query_id": "Q10",
+      "question": "How does the agent state graph execute its nodes?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some context about the StateGraph and its nodes, but they do not explain how the agent state graph executes its nodes. The execution process, such as how nodes are invoked or processed, is not detailed in the provided chunks.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7714.9,
+      "recorded_at": "2026-11-28T19:35:09.384309+00:00"
+    },
+    {
+      "query_id": "Q11",
+      "question": "List all class definitions and their purposes",
+      "category": "Broad",
+      "strategy": "bm25",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any class definitions or their purposes. The chunks are related to functions and imports, which are not relevant to the question about class definitions.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7750.0,
+      "recorded_at": "2026-11-28T19:35:17.134478+00:00"
+    },
+    {
+      "query_id": "Q12",
+      "question": "What embedding model is used?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear answer to the question about the embedding model used. It mentions the use of a fine-tuned model if available, otherwise defaulting to 'all-MiniLM-L6-v2'. This information is sufficient to understand the embedding model strategy.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "latency_ms": 6668.3,
+      "recorded_at": "2026-11-28T19:35:23.802954+00:00"
+    },
+    {
+      "query_id": "Q13",
+      "question": "How is the database connection managed?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear understanding of how the database connection is managed. Chunk 0 describes a context manager for handling connections, and Chunk 3 provides an alternative function for obtaining a connection with specific settings. These chunks together give a comprehensive view of connection management.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7137.4,
+      "recorded_at": "2026-11-28T19:35:30.940478+00:00"
+    },
+    {
+      "query_id": "Q14",
+      "question": "What does the tokenize function return?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunk related to the 'tokenize' function is incomplete and does not provide enough information to determine what the function returns. The chunk cuts off before showing the complete logic or return statement of the function.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6741.2,
+      "recorded_at": "2026-11-28T19:35:37.681808+00:00"
+    },
+    {
+      "query_id": "Q15",
+      "question": "How do the ChromaDB and NumPy vector store backends differ?",
+      "category": "Comparative",
+      "strategy": "bm25",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about the vector store backends, mentioning ChromaDB and NumPy as options and indicating that they expose the same public API. However, they lack detailed information on how these backends differ in terms of functionality, performance, or use cases.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        10.0,
+        9.509
+      ],
+      "latency_ms": 7672.5,
+      "recorded_at": "2026-11-28T19:35:45.354445+00:00"
+    },
+    {
+      "query_id": "Q16",
+      "question": "Does this codebase implement rate limiting?",
+      "category": "Negation",
+      "strategy": "bm25",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear indication that rate limiting is implemented in the codebase. The 'rate_limit' function is defined and used in the 'before_request' function, which is part of the middleware. This suggests that rate limiting is applied to incoming requests.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 4185.8,
+      "recorded_at": "2026-11-28T19:35:49.540410+00:00"
+    },
+    {
+      "query_id": "Q17",
+      "question": "What happens when the OpenRouter API call fails?",
+      "category": "Error path",
+      "strategy": "bm25",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide information on what happens when an OpenRouter API call fails. They mention API key handling and function definitions but do not address error handling or failure scenarios.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6959.4,
+      "recorded_at": "2026-11-28T19:35:56.499916+00:00"
+    },
+    {
+      "query_id": "Q18",
+      "question": "How are configuration values and environment variables loaded?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide sufficient information on how configuration values and environment variables are loaded. Only Chunk 1 briefly mentions reading an environment variable using os.getenv, but it lacks comprehensive details on the overall process of loading configuration values.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8137.6,
+      "recorded_at": "2026-11-28T19:36:04.637648+00:00"
+    },
+    {
+      "query_id": "Q19",
+      "question": "What testing or evaluation framework is used?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not directly mention any specific testing or evaluation framework. While there are mentions of evaluation and testing in a general sense, there is no specific framework identified.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 18,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7640.4,
+      "recorded_at": "2026-11-28T19:36:12.278209+00:00"
+    },
+    {
+      "query_id": "Q20",
+      "question": "How does file upload validation work?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information related to file upload validation. They are focused on unrelated topics such as data pipelines, JavaScript parsing, and API ingestion.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8217.5,
+      "recorded_at": "2026-11-28T19:36:20.495825+00:00"
+    },
+    {
+      "query_id": "Q21",
+      "question": "What is the purpose of the core module?",
+      "category": "Broad",
+      "strategy": "bm25",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information about the 'core module'. They contain unrelated code snippets and descriptions that do not address the developer's question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 19,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7513.5,
+      "recorded_at": "2026-11-28T19:36:28.009443+00:00"
+    },
+    {
+      "query_id": "Q22",
+      "question": "How are the database schema and tables created?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide a function `init_database` that initializes the database using a schema, but the actual schema definition (SCHEMA) and details about the tables are missing. Without this information, the answer is incomplete.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6524.9,
+      "recorded_at": "2026-11-28T19:36:34.534431+00:00"
+    },
+    {
+      "query_id": "Q23",
+      "question": "Does the project have WebSocket support?",
+      "category": "Negation",
+      "strategy": "bm25",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks are entirely focused on database management and do not mention WebSocket support at all. There is no information related to WebSocket implementation or usage in the project.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 12,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6266.3,
+      "recorded_at": "2026-11-28T19:36:40.801106+00:00"
+    },
+    {
+      "query_id": "Q24",
+      "question": "What does the rerank function do?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear definition of the 'rerank' function, explaining its purpose and how it operates using cross-encoder relevance scoring. It also mentions a fallback mechanism, which adds to the comprehensiveness of the explanation.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        3.363,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8066.1,
+      "recorded_at": "2026-11-28T19:36:48.867389+00:00"
+    },
+    {
+      "query_id": "Q25",
+      "question": "How does the web enrichment fallback chain work?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear explanation of the web enrichment fallback chain. They describe the process of using the Parallel System API for web search and content extraction, followed by an LLM-based fallback using OpenRouter. This aligns with the question about how the web enrichment fallback chain works.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7871.9,
+      "recorded_at": "2026-11-28T19:36:56.739409+00:00"
+    },
+    {
+      "query_id": "Q1",
+      "question": "How does the application initialize?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information about the application's initialization process. They focus on query processing and retrieval strategies, which are unrelated to application initialization.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7414.0,
+      "recorded_at": "2026-11-28T19:37:04.153514+00:00"
+    },
+    {
+      "query_id": "Q2",
+      "question": "What does the process_query function do?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunk for 'process_query' is incomplete and does not provide enough information to fully understand what the function does. It only gives a brief description of its purpose without detailing its implementation or the steps involved.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7337.5,
+      "recorded_at": "2026-11-28T19:37:11.491223+00:00"
+    },
+    {
+      "query_id": "Q3",
+      "question": "How does the self-correction loop work end-to-end?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some insight into the self-correction loop, such as the function responsible for reformulating queries and the state management. However, they lack a comprehensive end-to-end explanation of how the entire self-correction loop operates within the system.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7679.9,
+      "recorded_at": "2026-11-28T19:37:19.171269+00:00"
+    },
+    {
+      "query_id": "Q4",
+      "question": "What port does the Flask server run on?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the default port on which a Flask server runs. They mostly include setup instructions and unrelated code snippets.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7278.0,
+      "recorded_at": "2026-11-28T19:37:26.449385+00:00"
+    },
+    {
+      "query_id": "Q5",
+      "question": "How does the ingestion pipeline work?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about the components and capabilities of the system, such as the Tree-sitter parsing engine and the LangGraph state graph. However, they do not provide a detailed explanation of how the ingestion pipeline specifically works, including the steps involved and how data flows through the system.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 9827.9,
+      "recorded_at": "2026-11-28T19:37:36.277480+00:00"
+    },
+    {
+      "query_id": "Q6",
+      "question": "Where is QUALITY_THRESHOLD defined and what is its value?",
+      "category": "Identifier",
+      "strategy": "hybrid",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the definition or value of QUALITY_THRESHOLD. They are unrelated to the query and focus on evaluation and search functions.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 10276.1,
+      "recorded_at": "2026-11-28T19:37:46.553718+00:00"
+    },
+    {
+      "query_id": "Q7",
+      "question": "What dependencies does the project use?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the project's dependencies. They focus on search functionality and command-line interface setup, which are unrelated to dependency management.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8282.4,
+      "recorded_at": "2026-11-28T19:37:54.836258+00:00"
+    },
+    {
+      "query_id": "Q8",
+      "question": "How are errors handled in the API routes?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about error handling in API routes. They are related to web search and API query functions but do not address error handling mechanisms.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7356.2,
+      "recorded_at": "2026-11-28T19:38:02.192597+00:00"
+    },
+    {
+      "query_id": "Q9",
+      "question": "What does the check_hallucination function do?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide a partial understanding of the check_hallucination function, indicating that it verifies claims in a response against a context and returns a score and verified claims. However, the details of how it performs this verification and what constitutes a 'claim' or 'context' are missing.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        4.176,
+        1.0
+      ],
+      "latency_ms": 8024.9,
+      "recorded_at": "2026-11-28T19:38:10.217662+00:00"
+    },
+    {
+      "query_id": "Q10",
+      "question": "How does the agent state graph execute its nodes?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some context about the StateGraph and its nodes, but they do not explain how the agent state graph executes its nodes. The execution process, such as the order of execution, conditions for node transitions, or how nodes interact, is not detailed.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7626.7,
+      "recorded_at": "2026-11-28T19:38:17.844505+00:00"
+    },
+    {
+      "query_id": "Q11",
+      "question": "List all class definitions and their purposes",
+      "category": "Broad",
+      "strategy": "hybrid",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any class definitions or their purposes. They mostly include function definitions and descriptions unrelated to class extraction or documentation.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7744.2,
+      "recorded_at": "2026-11-28T19:38:25.588848+00:00"
+    },
+    {
+      "query_id": "Q12",
+      "question": "What embedding model is used?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide sufficient information about the embedding model used. Chunk 0 and Chunk 1 clearly mention the use of the 'all-MiniLM-L6-v2' model, which is fine-tuned for code search tasks. This directly answers the developer's question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        10.0,
+        1.0
+      ],
+      "latency_ms": 9046.5,
+      "recorded_at": "2026-11-28T19:38:34.635481+00:00"
+    },
+    {
+      "query_id": "Q13",
+      "question": "How is the database connection managed?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a comprehensive overview of how the database connection is managed. They include the creation of a connection using a context manager, setting up connection properties, and handling transactions with commit and rollback. This covers the essential aspects of managing a database connection.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7349.8,
+      "recorded_at": "2026-11-28T19:38:41.985464+00:00"
+    },
+    {
+      "query_id": "Q14",
+      "question": "What does the tokenize function return?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide a complete answer to what the 'tokenize' function returns. The relevant chunk is incomplete and does not show the return statement or the full logic of the function.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6903.4,
+      "recorded_at": "2026-11-28T19:38:48.888997+00:00"
+    },
+    {
+      "query_id": "Q15",
+      "question": "How do the ChromaDB and NumPy vector store backends differ?",
+      "category": "Comparative",
+      "strategy": "hybrid",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about the ChromaDB and NumPy vector store backends, such as their purpose and basic setup. However, they lack detailed differences in functionality, performance, or use cases between the two backends.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "latency_ms": 8829.0,
+      "recorded_at": "2026-11-28T19:38:57.718205+00:00"
+    },
+    {
+      "query_id": "Q16",
+      "question": "Does this codebase implement rate limiting?",
+      "category": "Negation",
+      "strategy": "hybrid",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks focus on database query functions with limits on the number of results returned, which is not the same as rate limiting. Rate limiting typically involves controlling the number of requests or actions over a period of time, which is not addressed in these chunks.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6526.1,
+      "recorded_at": "2026-11-28T19:39:04.244493+00:00"
+    },
+    {
+      "query_id": "Q17",
+      "question": "What happens when the OpenRouter API call fails?",
+      "category": "Error path",
+      "strategy": "hybrid",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information about error handling or what happens when an OpenRouter API call fails. The chunks mainly describe how to set up and make API calls, but do not cover failure scenarios.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7704.2,
+      "recorded_at": "2026-11-28T19:39:11.948874+00:00"
+    },
+    {
+      "query_id": "Q18",
+      "question": "How are configuration values and environment variables loaded?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information related to loading configuration values or environment variables. They are focused on query processing and retrieval strategies, which are unrelated to the developer's question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6762.7,
+      "recorded_at": "2026-11-28T19:39:18.711834+00:00"
+    },
+    {
+      "query_id": "Q19",
+      "question": "What testing or evaluation framework is used?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide sufficient information about the evaluation framework used. Chunk 0 and Chunk 1 specifically mention the 'eval_benchmark.py' script, which is used to evaluate retrieval strategies by running test queries and computing metrics like precision, recall, faithfulness, and latency. This directly answers the developer's question about the testing or evaluation framework.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6251.5,
+      "recorded_at": "2026-11-28T19:39:24.963504+00:00"
+    },
+    {
+      "query_id": "Q20",
+      "question": "How does file upload validation work?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information related to file upload validation. They cover topics such as file ingestion, file searching, file management, and query planning, none of which address the question about how file upload validation works.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8299.8,
+      "recorded_at": "2026-11-28T19:39:33.263469+00:00"
+    },
+    {
+      "query_id": "Q21",
+      "question": "What is the purpose of the core module?",
+      "category": "Broad",
+      "strategy": "hybrid",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks mention components within the 'core' module, such as 'database', 'embedder', 'vector_store', and 'bm25_search', but do not provide a clear explanation of the overall purpose of the 'core' module. The information is fragmented and lacks a cohesive description of the module's role or functionality.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7325.9,
+      "recorded_at": "2026-11-28T19:39:40.589484+00:00"
+    },
+    {
+      "query_id": "Q22",
+      "question": "How are the database schema and tables created?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about creating database schemas or tables. They mostly include unrelated functions and imports.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7490.8,
+      "recorded_at": "2026-11-28T19:39:48.080397+00:00"
+    },
+    {
+      "query_id": "Q23",
+      "question": "Does the project have WebSocket support?",
+      "category": "Negation",
+      "strategy": "hybrid",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information related to WebSocket support. They are focused on search and retrieval functionalities, which are unrelated to the developer's question about WebSocket support.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7121.0,
+      "recorded_at": "2026-11-28T19:39:55.201546+00:00"
+    },
+    {
+      "query_id": "Q24",
+      "question": "What does the rerank function do?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear understanding of the rerank function. Chunk 0 explains the primary purpose of the rerank function, which is to re-rank retrieved chunks using cross-encoder relevance scoring, and mentions a fallback to LLM-based scoring. Chunks 2 and 4 provide additional details on the fallback mechanism and the cross-encoder model used for scoring, respectively. This information collectively gives a comprehensive overview of the rerank function's operation.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        3.363,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8541.8,
+      "recorded_at": "2026-11-28T19:40:03.743456+00:00"
+    },
+    {
+      "query_id": "Q25",
+      "question": "How does the web enrichment fallback chain work?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear explanation of the web enrichment fallback chain. They describe the process of using the Parallel System API for web search and content extraction, followed by an LLM-based fallback using OpenRouter. The enrichment_search function and web_enrich_node function further clarify the steps involved in the WEB_ENRICHMENT state.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "top_rerank_scores": [
+        10.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8462.6,
+      "recorded_at": "2026-11-28T19:40:12.206217+00:00"
+    }
+  ]
+}

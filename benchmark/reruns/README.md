@@ -7,10 +7,34 @@ run did not preserve, and a summariser for its output.
 
 ## Status
 
-The runner is prepared and verified to fail fast with a clear message when
-no API key is present. An actual rerun requires an OpenRouter API key, which
-is read from the environment (see below). Run outputs (run_1.json,
-run_2.json, run_3.json) will appear in this directory once the runs execute.
+Executed on 28 November 2026: three runs completed and their full records
+are in this directory (run_1.json, run_2.json, run_3.json). The runner was
+first verified to fail fast with a clear message when no API key is present;
+the runs then used an OpenRouter API key read from the environment (see
+below; the key was never written to any file).
+
+Execution record for the released runs:
+
+- Corpus: this repository, ingested as project 1 with the system's own
+  directory ingestion: 65 files, 434 chunks. The dissertation run used the
+  author's working tree (203 files, 960 chunks), which was never released
+  in full, so the reruns reproduce the benchmark on the released system
+  rather than on the original corpus.
+- Environment: Python 3.12 venv; torch 2.15.0+cpu (the CPU wheel from the
+  PyTorch CPU index; requirements.txt asks for torch>=2.0.0, and the full
+  CUDA wheel download stalled in the sandbox, so the CPU build was used),
+  with the remaining requirements installed at the versions the >=
+  constraints resolved to on that date (among them sentence-transformers
+  6.3.0 and chromadb 1.5.9, both newer than the dissertation-era stack).
+- Model and temperature: openai/gpt-4o-2024-08-06; the shared planner and
+  judge temperature set to 0 at runtime by the runner (the original run
+  used the system default of 0.3).
+- Outcome: 225 evaluations (450 model calls), no harness exceptions and no
+  judge fallback scores. Across-run mean quality: dense 0.343 (per-run
+  range 0.340 to 0.344), BM25 0.341 (0.336 to 0.344), hybrid 0.317 (0.312
+  to 0.328). The dissertation means were 0.300, 0.228 and 0.280 in the
+  same dense, BM25, hybrid orderings used in the paper; the reruns do not
+  reproduce that ordering in full, as reported in the paper's Section 5.1.
 
 ## Prerequisites
 
@@ -28,8 +52,9 @@ run_2.json, run_3.json) will appear in this directory once the runs execute.
    initialise the database with `python init_db.py`, start the app
    (`python app.py`), and create a project from this repository (GitHub
    source or a zip of the repo) on the ingest page. In the dissertation run
-   the ingested project held 203 files and 960 chunks; check the project's
-   file and chunk counts match before benchmarking, and note the project id.
+   the ingested project held 203 files and 960 chunks; the released
+   repository ingests to 65 files and 434 chunks (see the execution record
+   above). Note the project id from whichever corpus you ingest.
 
 ## What the runner changes, and what it does not
 
