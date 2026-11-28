@@ -26,7 +26,7 @@ def check_quality(query, retrieved_chunks):
     chunks_preview = ""
     for i, chunk in enumerate(retrieved_chunks[:5]):
         name = chunk.get("name", "") or chunk.get("metadata", {}).get("name", "")
-        preview = chunk.get("content", "")[:300]
+        preview = chunk.get("content", "")
         chunks_preview += f"\n[Chunk {i}: {name}]\n{preview}\n"
 
     prompt = f"""You are a retrieval quality evaluator. Assess whether the retrieved code/doc chunks are sufficient to answer the developer's question.
