@@ -8,6 +8,9 @@ Usage:
     python eval_benchmark.py                     # all ready projects
     python eval_benchmark.py --project-id 1      # single project
     python eval_benchmark.py --export results.json
+    python eval_benchmark.py --queries benchmark/queries_25.json
+        # custom query set: a JSON list of question strings, or of objects
+        # with "question" (and optionally "id" and "category") fields
 """
 
 import argparse
@@ -169,11 +172,16 @@ def main():
     parser.add_argument("--queries", type=str, help="JSON file with custom queries")
     args = parser.parse_args()
 
-    # Load custom queries if provided
+    # Load custom queries if provided: plain strings, or objects with a
+    # "question" field (as in benchmark/queries_25.json)
     queries = DEFAULT_QUERIES
     if args.queries and os.path.isfile(args.queries):
         with open(args.queries) as f:
-            queries = json.load(f)
+            raw_queries = json.load(f)
+        queries = [
+            item["question"] if isinstance(item, dict) else item
+            for item in raw_queries
+        ]
 
     # Select projects
     if args.project_id:

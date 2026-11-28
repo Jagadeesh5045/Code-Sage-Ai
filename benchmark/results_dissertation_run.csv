@@ -1,0 +1,36 @@
+# Per-query LLM-judged quality scores (0.0 to 1.0) for the 25-query benchmark.
+# Source: transcribed from the author's MSc dissertation (Aston University, 2026),
+# Table 7.2, which first reported this benchmark. The scores were NOT produced by
+# a run of this repository's release code; they are the dissertation run's results,
+# released here so the paper's statistics can be reproduced with benchmark/stats.py.
+# Run conditions (from the dissertation and the released configuration): a single
+# ingested codebase (the Code Sage AI system itself, 203 files, 960 chunks), one run
+# per query, generation and judging model GPT-4o (openai/gpt-4o-2024-08-06) at
+# temperature 0.3. Columns dense, bm25 and hybrid are the judged quality score for
+# each retrieval strategy.
+id,question,category,dense,bm25,hybrid
+Q1,How does the application initialize?,Architectural,0.0,0.4,0.2
+Q2,What does the process_query function do?,Lookup,0.3,0.0,0.3
+Q3,How does the self-correction loop work end-to-end?,Architectural,0.3,0.3,0.3
+Q4,What port does the Flask server run on?,Lookup,0.3,0.0,0.0
+Q5,How does the ingestion pipeline work?,Architectural,0.3,0.3,0.3
+Q6,Where is QUALITY_THRESHOLD defined and what is its value?,Identifier,0.0,0.0,0.2
+Q7,What dependencies does the project use?,Lookup,0.0,0.3,0.2
+Q8,How are errors handled in the API routes?,Architectural,0.3,0.0,0.3
+Q9,What does the check_hallucination function do?,Lookup,0.3,0.3,0.3
+Q10,How does the agent state graph execute its nodes?,Architectural,0.3,0.4,0.3
+Q11,List all class definitions and their purposes,Broad,0.0,0.0,0.2
+Q12,What embedding model is used?,Lookup,0.8,0.8,0.8
+Q13,How is the database connection managed?,Architectural,0.8,0.8,0.8
+Q14,What does the tokenize function return?,Lookup,0.3,0.3,0.3
+Q15,How do the ChromaDB and NumPy vector store backends differ?,Comparative,0.3,0.0,0.3
+Q16,Does this codebase implement rate limiting?,Negation,0.8,0.8,0.1
+Q17,What happens when the OpenRouter API call fails?,Error path,0.3,0.0,0.3
+Q18,How are configuration values and environment variables loaded?,Lookup,0.0,0.0,0.0
+Q19,What testing or evaluation framework is used?,Lookup,0.7,0.2,0.3
+Q20,How does file upload validation work?,Architectural,0.3,0.0,0.3
+Q21,What is the purpose of the core module?,Broad,0.3,0.2,0.3
+Q22,How are the database schema and tables created?,Architectural,0.2,0.3,0.3
+Q23,Does the project have WebSocket support?,Negation,0.0,0.0,0.0
+Q24,What does the rerank function do?,Lookup,0.3,0.0,0.3
+Q25,How does the web enrichment fallback chain work?,Architectural,0.3,0.3,0.3
