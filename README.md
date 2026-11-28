@@ -40,12 +40,17 @@ User question
 
 ## Evaluation highlights
 
-- **25-query benchmark, 7 categories** (`eval_benchmark.py`, query set and dissertation results in `benchmark/`): no single retrieval strategy dominated. Dense search had the highest mean judged quality and the most sufficient answers. Hybrid had the fewest failures only at the exact-zero cutoff (3 of 25, against 6 for dense); under the judge rubric's own irrelevance band (a score below 0.3 counts as a failure), hybrid failed more queries than dense (8 against 7), so the failure ranking depends on where the cutoff is drawn. A generation-only baseline answered no query with project-specific evidence
+The evaluation is written up in the preprint *"What Mean Scores Hide: Cutoffs, Rubrics and Citation Checkers in Evaluating a Code RAG Assistant"* (Jagadeeswara Rao Padala, 2026). Its headline findings, all reproducible from the logs in `benchmark/reruns/`:
+
+- **The three retrieval strategies cannot be told apart on this benchmark.** In three fully logged runs on the released repository with a working reranker, mean LLM-judged quality was 0.396 (dense), 0.395 (BM25) and 0.383 (hybrid): within 0.013 of each other, with exact McNemar tests at p = 1.000 at both failure cutoffs and overlapping confidence intervals. Failure counts at stated cutoffs belong in the headline table next to the mean, because which summary a report leads with can name a different winner.
+- **A silent reranker bug had been manufacturing a ranking.** The originally released score mapping clamped cross-encoder logits so that most chunks tied at exactly 1.0 and were never reordered. Fixing it (a sigmoid mapping onto the same 1 to 10 scale) raised every strategy's mean by 0.053 to 0.066 and roughly halved complete failures. The clamped runs are kept in `benchmark/reruns/` as the control that isolates the fix.
+- **The judge's truncated preview caps the scores it gives.** The judge scores from the first 300 characters of each top-5 chunk. In a full-preview ablation run, identical retrieved context scored with the full chunk text, 52 of 75 scores rose, none fell, and the mean rose by 0.202; two queries whose judge reasoning had blamed incomplete chunks rose to 0.9 under every strategy.
+- **The dissertation run is reported as secondary evidence.** It used the author's larger working tree, a different temperature and the clamped reranker, so its sharper ranking (dense led on mean quality; hybrid had the fewest exact-zero failures, all of them scores of 0.2 inside the rubric's "completely irrelevant" band) cannot be attributed to any one of those differences. Its per-query scores are in `benchmark/results_dissertation_run.csv`. A generation-only baseline in that evaluation answered no query with project-specific evidence.
 - **Like-for-like vs ChatGPT** on an unseen repository with both systems holding the same source: both answered every question correctly, differing in whether answers carried checkable file-and-line citations
 
 ## Running the 25-query benchmark
 
-The benchmark reported in the paper ran against an ingestion of this repository itself (203 files, 960 chunks), not against the seeded projects in `test_data/`, which are for development and demonstration. To run the same 25 questions against an ingested project:
+The paper's headline runs were made against an ingestion of the released repository itself (65 files, 434 chunks); the earlier dissertation run used the author's working tree (203 files, 960 chunks). Neither used the seeded projects in `test_data/`, which are for development and demonstration. To run the same 25 questions against an ingested project:
 
 ```bash
 # Ingest the target project first (via the web UI or seed scripts), then:
@@ -58,6 +63,7 @@ python eval_benchmark.py --project-id <id> --queries benchmark/queries_25.json
 - `results_dissertation_run.csv`: the per-query judged quality scores from the dissertation run (single run per query, GPT-4o at temperature 0.3), transcribed from the dissertation's Table 7.2.
 - `stats.py`: reproduces the paper's statistics from that CSV (means, bootstrap confidence intervals with seed 20261128, failure counts at each cutoff, exact McNemar tests). Run it with `python benchmark/stats.py`; it needs no third-party packages.
 - `generation_only_baseline.py`: the generation-only baseline condition (same model, no retrieval), prepared for this release; see the header of that file for its provenance and for the evidence-screening method.
+- `reruns/`: the fully logged reruns behind the paper's headline results: three runs with the clamped reranker, three with the fixed reranker, and one full-preview ablation run, with the runners, analysis scripts and a README describing each set.
 
 ## Project structure
 
@@ -87,7 +93,7 @@ python eval_benchmark.py --project-id <id> --queries benchmark/queries_25.json
 │   └── train_reranker.py
 ├── templates/ & static/   # Web UI
 ├── test_data/             # 10 seeded sample projects for demos and development
-├── benchmark/             # 25-query set, dissertation results, stats, baseline
+├── benchmark/             # 25-query set, dissertation results, stats, baseline, logged reruns
 ├── eval_benchmark.py      # Retrieval benchmark harness
 ├── init_db.py / seed_test_data.py
 ├── Dockerfile / docker-compose.yml
