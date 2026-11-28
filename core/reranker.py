@@ -5,6 +5,7 @@ Fallback: LLM-based relevance scoring via OpenRouter.
 """
 
 import json
+import math
 import os
 
 import config
@@ -39,10 +40,9 @@ def rerank(query, chunks, top_k=5):
     if not chunks:
         return []
 
-    if len(chunks) <= top_k:
-        for c in chunks:
-            c["rerank_score"] = 7.0
-        return chunks
+    # Short candidate lists go through the same scoring path as long ones:
+    # every chunk is scored and the list is returned sorted, rather than
+    # being passed back unsorted with a constant score.
 
     # ── Primary: Cross-encoder ─────────────────────────────────────────
     try:
@@ -72,9 +72,14 @@ def _rerank_cross_encoder(query, chunks, top_k):
 
     # Attach scores and sort
     for i, chunk in enumerate(candidates):
-        # Normalise to 1-10 scale for consistency with LLM fallback
+        # Map the raw cross-encoder logit to the 1-10 scale with a sigmoid,
+        # for consistency with the LLM fallback. The sigmoid is strictly
+        # monotonic in the raw logit, so distinct logits keep distinct
+        # scores. (The previous mapping clamped raw * 10 into [1.0, 10.0],
+        # which tied every chunk with a logit at or below 0.1 at exactly
+        # 1.0 and left the tied chunks in retrieval order.)
         raw = float(scores[i])
-        chunk["rerank_score"] = max(1.0, min(10.0, raw * 10))
+        chunk["rerank_score"] = 1 + 9 / (1 + math.exp(-raw))
 
     candidates.sort(key=lambda x: x["rerank_score"], reverse=True)
     return candidates[:top_k]
