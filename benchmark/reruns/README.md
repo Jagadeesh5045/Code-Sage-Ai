@@ -89,3 +89,33 @@ Prints per-run and across-run means, failure counts at exactly 0.0 and below
 0.3, sufficiency counts from the preserved booleans, and error and fallback
 counts, for comparison with the dissertation figures in
 benchmark/results_dissertation_run.csv.
+
+## Fixed-reranker runs and the full-preview run (28 November 2026)
+
+Two further run sets were executed on 28 November 2026, on the same corpus
+(project 1, 65 files, 434 chunks), at temperature 0, with the same runner
+logging as the set above.
+
+- Fixed-reranker set (fixed_run_1.json, fixed_run_2.json, fixed_run_3.json;
+  runner run_fixed_reruns.py; analysis analyze_fixed_runs.py). Identical to
+  the set above except that the cross-encoder reranker's score mapping is
+  the fixed sigmoid mapping, 1 + 9/(1 + exp(-raw)), instead of the released
+  clamp of raw x 10 into the range 1 to 10, which tied every chunk with a
+  logit at or below 0.1 at exactly 1.0. Across-run mean quality: dense
+  0.396, BM25 0.395, hybrid 0.383. No harness exceptions and no judge
+  fallback scores in 225 evaluations. This is the headline set in the
+  paper's Section 5.1; the clamped set above is reported there as a control
+  isolating the reranker change.
+- Full-preview run (fullpreview_run_1.json; runner
+  run_fullpreview_rerun.py; analysis analyze_fullpreview.py). A single run
+  identical to the fixed-reranker set except that the judge was shown the
+  full text of each of the top 5 chunks instead of the first 300
+  characters. The runner achieves this at runtime only, by replacing the
+  single [:300] slice in the source of agent.self_correction.check_quality
+  and executing the variant in that module's namespace; no committed system
+  file is modified, and each record carries judge_preview_chars, the total
+  chunk characters the judge was shown. Against the fixed three-run means,
+  52 of 75 scores rose, none fell, and the mean shift was +0.202 (dense
+  0.588, hybrid 0.604, BM25 0.588). Q2 and Q14 scored 0.9 under all three
+  strategies. Median judge preview was 4,666 characters per evaluation,
+  against the 1,500-character cap of the headline runs.
