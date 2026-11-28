@@ -1,4 +1,4 @@
-"""Evaluation benchmark — systematically compares retrieval strategies.
+"""Evaluation benchmark: systematically compares retrieval strategies.
 
 Runs a suite of test queries against ingested projects using dense, sparse,
 and hybrid retrieval, then computes and reports precision, recall,

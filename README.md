@@ -1,8 +1,8 @@
-# Code Sage AI — Agentic RAG Code Assistant
+# Code Sage AI: Agentic RAG Code Assistant
 
-An agentic retrieval-augmented generation (RAG) system that answers questions over codebases with **checkable citations** — built as an MSc Artificial Intelligence dissertation project at Aston University.
+An agentic retrieval-augmented generation (RAG) system that answers questions over codebases with **checkable citations**, built as an MSc Artificial Intelligence dissertation project at Aston University.
 
-Instead of trusting an LLM's memory of your code, Code Sage AI ingests a repository, builds a hybrid retrieval index over it, and reasons over the results with a multi-step agent — every claim in an answer is traced back to exact file paths and line numbers, and a hallucination guard verifies groundedness before responding.
+Instead of trusting an LLM's memory of your code, Code Sage AI ingests a repository, builds a hybrid retrieval index over it, and reasons over the results with a multi-step agent. Every claim in an answer is traced back to exact file paths and line numbers, and a hallucination guard verifies groundedness before responding.
 
 ![Python](https://img.shields.io/badge/Python-3.10-blue)
 ![Flask](https://img.shields.io/badge/Flask-2.3-green)
@@ -11,8 +11,8 @@ Instead of trusting an LLM's memory of your code, Code Sage AI ingests a reposit
 
 ## What it does
 
-- **Ingest** any codebase (upload a zip or pick a seeded test project) — Tree-sitter parses source files into AST-aware chunks across 13 languages
-- **Ask questions** in natural language via a chat UI — e.g. *"Where is authentication handled and how does the token flow work?"*
+- **Ingest** any codebase (upload a zip or pick a seeded test project): Tree-sitter parses source files into AST-aware chunks across 13 languages
+- **Ask questions** in natural language via a chat UI, e.g. *"Where is authentication handled and how does the token flow work?"*
 - **Get grounded answers** with inline citations pointing to the exact files and lines the answer came from
 - **Explore** via a dashboard: projects, query history, agent execution traces, ingestion logs and analytics
 - **Evaluate** retrieval quality with a built-in 25-query benchmark across 7 categories
@@ -131,4 +131,4 @@ Developed as the dissertation project for the MSc in Artificial Intelligence at 
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT (see [LICENSE](LICENSE)).
