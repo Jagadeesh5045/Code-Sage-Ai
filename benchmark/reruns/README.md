@@ -118,4 +118,7 @@ logging as the set above.
   52 of 75 scores rose, none fell, and the mean shift was +0.202 (dense
   0.588, hybrid 0.604, BM25 0.588). Q2 and Q14 scored 0.9 under all three
   strategies. Median judge preview was 4,666 characters per evaluation,
-  against the 1,500-character cap of the headline runs.
+  against the 1,500-character cap of the headline runs. Since that run,
+  the [:300] slice has been removed from agent/self_correction.py itself,
+  so the released check_quality now shows the judge the full content of
+  each of the first 5 chunks.
