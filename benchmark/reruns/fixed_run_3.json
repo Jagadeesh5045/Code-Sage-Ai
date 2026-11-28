@@ -1,0 +1,5415 @@
+{
+  "run_index": 3,
+  "run_set": "fixed_reranker",
+  "started_at": "2026-11-28T20:53:35.097278+00:00",
+  "finished_at": "2026-11-28T21:03:41.808858+00:00",
+  "wall_time_s": 606.7,
+  "model": "openai/gpt-4o-2024-08-06",
+  "llm_temperature": 0,
+  "temperature_note": "config.LLM_TEMPERATURE set to 0 at runtime by run_fixed_reruns.py; the planner and the judge share this setting.",
+  "reranker_note": "Cross-encoder scores mapped with the fixed sigmoid mapping rerank_score = 1 + 9 / (1 + exp(-raw logit)), commit 63766419d5886fa6018a912239b9792f42f322fd. The earlier clamped mapping was used for run_1.json to run_3.json and for the dissertation run.",
+  "reranker_fix_commit": "63766419d5886fa6018a912239b9792f42f322fd",
+  "project_id": 1,
+  "records": [
+    {
+      "query_id": "Q1",
+      "question": "How does the application initialize?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information about the application's initialization process. They focus on query processing and planning, which are unrelated to application startup.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0375184255687713,
+        1.0006284742349105,
+        1.0003981011571808,
+        1.000372377070128,
+        1.0003319812796592,
+        1.0003267850201383,
+        1.0003049774824129,
+        1.0002775059847664
+      ],
+      "context_chunks": [
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0375184255687713
+        },
+        {
+          "name": "search_programming_docs",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0006284742349105
+        },
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0003981011571808
+        },
+        {
+          "name": "plan_query_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.000372377070128
+        },
+        {
+          "name": "select_tools_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0003319812796592
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0003267850201383
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0003049774824129
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0002775059847664
+        }
+      ],
+      "top_rerank_scores": [
+        1.038,
+        1.001,
+        1.0
+      ],
+      "latency_ms": 8355.5,
+      "recorded_at": "2026-11-28T20:53:43.452896+00:00"
+    },
+    {
+      "query_id": "Q2",
+      "question": "What does the process_query function do?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide a partial view of the 'process_query' function, mentioning its purpose and some internal components like LangGraph and StateGraph. However, it lacks detailed information on the function's implementation, parameters, and return values.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.77648784909976,
+        1.4827379062393704,
+        1.1818348559751137,
+        1.170649989280872,
+        1.1160039244870734,
+        1.051679276036111,
+        1.0465769641912912,
+        1.0353051771582031
+      ],
+      "context_chunks": [
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 9.77648784909976
+        },
+        {
+          "name": "query_planner.py",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.4827379062393704
+        },
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.1818348559751137
+        },
+        {
+          "name": "get_query",
+          "file_path": "core/database.py",
+          "rerank_score": 1.170649989280872
+        },
+        {
+          "name": "plan_query_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.1160039244870734
+        },
+        {
+          "name": "evaluate_strategy",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.051679276036111
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0465769641912912
+        },
+        {
+          "name": "get_query_embedding",
+          "file_path": "core/embedder.py",
+          "rerank_score": 1.0353051771582031
+        }
+      ],
+      "top_rerank_scores": [
+        9.776,
+        1.483,
+        1.182
+      ],
+      "latency_ms": 7413.6,
+      "recorded_at": "2026-11-28T20:53:50.866714+00:00"
+    },
+    {
+      "query_id": "Q3",
+      "question": "How does the self-correction loop work end-to-end?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some insight into the self-correction loop, specifically mentioning the reformulation of queries and retry mechanism. However, they lack comprehensive details on the end-to-end process, such as how the loop integrates with other components, the conditions for retries, and the overall workflow.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        8.02976918848561,
+        1.0226180988760551,
+        1.0018683593759001,
+        1.0002026991560107,
+        1.0001793013148186,
+        1.0001532953808951,
+        1.000136468612611,
+        1.0001217355253065
+      ],
+      "context_chunks": [
+        {
+          "name": "self_correction.py",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 8.02976918848561
+        },
+        {
+          "name": "self_correct_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0226180988760551
+        },
+        {
+          "name": "Architecture",
+          "file_path": "README.md",
+          "rerank_score": 1.0018683593759001
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0002026991560107
+        },
+        {
+          "name": "search",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 1.0001793013148186
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0001532953808951
+        },
+        {
+          "name": "BM25Index",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 1.000136468612611
+        },
+        {
+          "name": "ChromaDBStore",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0001217355253065
+        }
+      ],
+      "top_rerank_scores": [
+        8.03,
+        1.023,
+        1.002
+      ],
+      "latency_ms": 9002.8,
+      "recorded_at": "2026-11-28T20:53:59.869737+00:00"
+    },
+    {
+      "query_id": "Q4",
+      "question": "What port does the Flask server run on?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the default port on which a Flask server runs. They mostly include setup instructions and unrelated imports.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.8780547240340546,
+        1.5221433460071725,
+        1.3073765125397152,
+        1.0755903112536516,
+        1.009522638224047,
+        1.0001371331822835,
+        1.0001103048541675,
+        1.0001092646908878
+      ],
+      "context_chunks": [
+        {
+          "name": "Setup",
+          "file_path": "test_data/flask_todo_app/README.md",
+          "rerank_score": 1.8780547240340546
+        },
+        {
+          "name": "imports",
+          "file_path": "test_data/flask_todo_app/app.py",
+          "rerank_score": 1.5221433460071725
+        },
+        {
+          "name": "imports",
+          "file_path": "test_data/rest_api_service/app.py",
+          "rerank_score": 1.3073765125397152
+        },
+        {
+          "name": "imports",
+          "file_path": "app.py",
+          "rerank_score": 1.0755903112536516
+        },
+        {
+          "name": "rate_limit",
+          "file_path": "test_data/rest_api_service/middleware.py",
+          "rerank_score": 1.009522638224047
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001371331822835
+        },
+        {
+          "name": "api_query",
+          "file_path": "app.py",
+          "rerank_score": 1.0001103048541675
+        },
+        {
+          "name": "web_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001092646908878
+        }
+      ],
+      "top_rerank_scores": [
+        1.878,
+        1.522,
+        1.307
+      ],
+      "latency_ms": 8224.4,
+      "recorded_at": "2026-11-28T20:54:08.094312+00:00"
+    },
+    {
+      "query_id": "Q5",
+      "question": "How does the ingestion pipeline work?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about the components and architecture of the ingestion pipeline, such as the Tree-sitter parsing engine and the agent orchestration layer. However, they lack a comprehensive explanation of how the entire ingestion pipeline works, including the flow of data and interactions between components.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.2536205278658996,
+        1.014153130245715,
+        1.00746716004336,
+        1.0040286220747818,
+        1.0008195815397205,
+        1.0006939065727165,
+        1.0005824440775337,
+        1.0004240335812415
+      ],
+      "context_chunks": [
+        {
+          "name": "What it does",
+          "file_path": "README.md",
+          "rerank_score": 1.2536205278658996
+        },
+        {
+          "name": "Architecture",
+          "file_path": "README.md",
+          "rerank_score": 1.014153130245715
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.00746716004336
+        },
+        {
+          "name": "Running the 25-query benchmark",
+          "file_path": "README.md",
+          "rerank_score": 1.0040286220747818
+        },
+        {
+          "name": "PipelineState",
+          "file_path": "agent/states.py",
+          "rerank_score": 1.0008195815397205
+        },
+        {
+          "name": "multi_hop_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0006939065727165
+        },
+        {
+          "name": "retrieve_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0005824440775337
+        },
+        {
+          "name": "select_tools_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0004240335812415
+        }
+      ],
+      "top_rerank_scores": [
+        1.254,
+        1.014,
+        1.007
+      ],
+      "latency_ms": 8075.4,
+      "recorded_at": "2026-11-28T20:54:16.169880+00:00"
+    },
+    {
+      "query_id": "Q6",
+      "question": "Where is QUALITY_THRESHOLD defined and what is its value?",
+      "category": "Identifier",
+      "strategy": "dense",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the definition or value of QUALITY_THRESHOLD. They focus on quality evaluation functions but do not mention the specific variable in question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0029364099066875,
+        1.0009853188278899,
+        1.0005269307889348,
+        1.0004614442574622,
+        1.0003303734242954,
+        1.000264791363825,
+        1.000182657615186,
+        1.000114718753631
+      ],
+      "context_chunks": [
+        {
+          "name": "quality_check_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0029364099066875
+        },
+        {
+          "name": "check_quality",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.0009853188278899
+        },
+        {
+          "name": "_recording_check_quality",
+          "file_path": "benchmark/reruns/run_reruns.py",
+          "rerank_score": 1.0005269307889348
+        },
+        {
+          "name": "evaluate_strategy",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0004614442574622
+        },
+        {
+          "name": "run_once",
+          "file_path": "benchmark/reruns/run_reruns.py",
+          "rerank_score": 1.0003303734242954
+        },
+        {
+          "name": "self_correction.py",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.000264791363825
+        },
+        {
+          "name": "Ingest the target project first (via the web UI or seed scripts), then:",
+          "file_path": "README.md",
+          "rerank_score": 1.000182657615186
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.000114718753631
+        }
+      ],
+      "top_rerank_scores": [
+        1.003,
+        1.001,
+        1.001
+      ],
+      "latency_ms": 7772.8,
+      "recorded_at": "2026-11-28T20:54:23.942811+00:00"
+    },
+    {
+      "query_id": "Q7",
+      "question": "What dependencies does the project use?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the project's dependencies. They mostly include function definitions and import statements unrelated to dependencies.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0021913343038125,
+        1.000565491888787,
+        1.000487910998404,
+        1.0003505822043706,
+        1.0003257569979043,
+        1.0002967495254274,
+        1.0002311950968625,
+        1.000128365182476
+      ],
+      "context_chunks": [
+        {
+          "name": "api_projects",
+          "file_path": "app.py",
+          "rerank_score": 1.0021913343038125
+        },
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.000565491888787
+        },
+        {
+          "name": "main",
+          "file_path": "benchmark/generation_only_baseline.py",
+          "rerank_score": 1.000487910998404
+        },
+        {
+          "name": "imports",
+          "file_path": "benchmark/generation_only_baseline.py",
+          "rerank_score": 1.0003505822043706
+        },
+        {
+          "name": "main",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0003257569979043
+        },
+        {
+          "name": "api_query",
+          "file_path": "app.py",
+          "rerank_score": 1.0002967495254274
+        },
+        {
+          "name": "imports",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0002311950968625
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.000128365182476
+        }
+      ],
+      "top_rerank_scores": [
+        1.002,
+        1.001,
+        1.0
+      ],
+      "latency_ms": 6905.6,
+      "recorded_at": "2026-11-28T20:54:30.848581+00:00"
+    },
+    {
+      "query_id": "Q8",
+      "question": "How are errors handled in the API routes?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide information on how errors are handled in the API routes. They describe various functions related to API queries and searches but do not include error handling mechanisms or examples.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.1815895441006492,
+        1.0346875608369006,
+        1.0022693992576552,
+        1.001481094070211,
+        1.0005236707040666,
+        1.0005225174040948,
+        1.0002497598501174,
+        1.000192639706936
+      ],
+      "context_chunks": [
+        {
+          "name": "api_query",
+          "file_path": "app.py",
+          "rerank_score": 1.1815895441006492
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0346875608369006
+        },
+        {
+          "name": "api_query_trace",
+          "file_path": "app.py",
+          "rerank_score": 1.0022693992576552
+        },
+        {
+          "name": "web_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.001481094070211
+        },
+        {
+          "name": "search_programming_docs",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0005236707040666
+        },
+        {
+          "name": "llm_documentation_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0005225174040948
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0002497598501174
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.000192639706936
+        }
+      ],
+      "top_rerank_scores": [
+        1.182,
+        1.035,
+        1.002
+      ],
+      "latency_ms": 7652.1,
+      "recorded_at": "2026-11-28T20:54:38.500878+00:00"
+    },
+    {
+      "query_id": "Q9",
+      "question": "What does the check_hallucination function do?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide a partial view of the check_hallucination function. Chunk 0 gives a brief description of its purpose and return values, but it is incomplete and lacks the full implementation details. Other chunks mention related concepts but do not add substantial information about the function itself.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        8.857315276110958,
+        6.426204654379475,
+        1.2246008161837696,
+        1.1093973712832197,
+        1.043712795282793,
+        1.0023342751526625,
+        1.0007589720828562,
+        1.0002072891446487
+      ],
+      "context_chunks": [
+        {
+          "name": "check_hallucination",
+          "file_path": "core/hallucination_guard.py",
+          "rerank_score": 8.857315276110958
+        },
+        {
+          "name": "hallucination_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 6.426204654379475
+        },
+        {
+          "name": "hallucination_guard.py",
+          "file_path": "core/hallucination_guard.py",
+          "rerank_score": 1.2246008161837696
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.1093973712832197
+        },
+        {
+          "name": "_compute_confidence",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.043712795282793
+        },
+        {
+          "name": "_build_pipeline",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0023342751526625
+        },
+        {
+          "name": "PipelineState",
+          "file_path": "agent/states.py",
+          "rerank_score": 1.0007589720828562
+        },
+        {
+          "name": "_recording_check_quality",
+          "file_path": "benchmark/reruns/run_reruns.py",
+          "rerank_score": 1.0002072891446487
+        }
+      ],
+      "top_rerank_scores": [
+        8.857,
+        6.426,
+        1.225
+      ],
+      "latency_ms": 8894.9,
+      "recorded_at": "2026-11-28T20:54:47.396029+00:00"
+    },
+    {
+      "query_id": "Q10",
+      "question": "How does the agent state graph execute its nodes?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some context about the StateGraph and its nodes, but they do not explain how the agent state graph executes its nodes. There is mention of node registration and execution functions, but the execution process itself is not detailed.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        4.929293410219348,
+        3.905752229510342,
+        1.6002042711125122,
+        1.4011458396808072,
+        1.1444229677713271,
+        1.06743875624807,
+        1.0581349594516234,
+        1.0412570277057691
+      ],
+      "context_chunks": [
+        {
+          "name": "retrieve_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 4.929293410219348
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 3.905752229510342
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.6002042711125122
+        },
+        {
+          "name": "graph_engine.py",
+          "file_path": "agent/graph_engine.py",
+          "rerank_score": 1.4011458396808072
+        },
+        {
+          "name": "_build_pipeline",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.1444229677713271
+        },
+        {
+          "name": "select_tools_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.06743875624807
+        },
+        {
+          "name": "plan_query_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0581349594516234
+        },
+        {
+          "name": "self_correct_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0412570277057691
+        }
+      ],
+      "top_rerank_scores": [
+        4.929,
+        3.906,
+        1.6
+      ],
+      "latency_ms": 7693.7,
+      "recorded_at": "2026-11-28T20:54:55.089941+00:00"
+    },
+    {
+      "query_id": "Q11",
+      "question": "List all class definitions and their purposes",
+      "category": "Broad",
+      "strategy": "dense",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about extracting class definitions from code, but they do not list any specific class definitions or their purposes. The chunks focus on methods for extracting class information rather than providing actual class definitions and their purposes.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0004181415638103,
+        1.0001857919687793,
+        1.0001358690557076,
+        1.0001255513901253,
+        1.0001152342113888,
+        1.0001114743465207,
+        1.0001091675139733,
+        1.0001037622189186
+      ],
+      "context_chunks": [
+        {
+          "name": "_ts_extract_class",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0004181415638103
+        },
+        {
+          "name": "_extract_class_chunk",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0001857919687793
+        },
+        {
+          "name": "_parse_javascript_fallback",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0001358690557076
+        },
+        {
+          "name": "_parse_java_like_fallback",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0001255513901253
+        },
+        {
+          "name": "finetune_embeddings.py",
+          "file_path": "scripts/finetune_embeddings.py",
+          "rerank_score": 1.0001152342113888
+        },
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0001114743465207
+        },
+        {
+          "name": "all",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0001091675139733
+        },
+        {
+          "name": "parse_file",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0001037622189186
+        }
+      ],
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 9375.4,
+      "recorded_at": "2026-11-28T20:55:04.465530+00:00"
+    },
+    {
+      "query_id": "Q12",
+      "question": "What embedding model is used?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide sufficient information about the embedding model used. Chunk 0 and Chunk 1 clearly indicate that the 'all-MiniLM-L6-v2' model is used as the default embedding model, and it is fine-tuned for specific tasks. This directly answers the developer's question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.903095666918277,
+        9.895219439322036,
+        1.831220373728942,
+        1.2777745771323397,
+        1.1049144197980982,
+        1.0499821148516921,
+        1.0420601186527336,
+        1.0098468472331539
+      ],
+      "context_chunks": [
+        {
+          "name": "embedder.py",
+          "file_path": "core/embedder.py",
+          "rerank_score": 9.903095666918277
+        },
+        {
+          "name": "finetune_embeddings.py",
+          "file_path": "scripts/finetune_embeddings.py",
+          "rerank_score": 9.895219439322036
+        },
+        {
+          "name": "get_query_embedding",
+          "file_path": "core/embedder.py",
+          "rerank_score": 1.831220373728942
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.2777745771323397
+        },
+        {
+          "name": "_embed_and_store",
+          "file_path": "app.py",
+          "rerank_score": 1.1049144197980982
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0499821148516921
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0420601186527336
+        },
+        {
+          "name": "imports",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0098468472331539
+        }
+      ],
+      "top_rerank_scores": [
+        9.903,
+        9.895,
+        1.831
+      ],
+      "latency_ms": 8105.0,
+      "recorded_at": "2026-11-28T20:55:12.570741+00:00"
+    },
+    {
+      "query_id": "Q13",
+      "question": "How is the database connection managed?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear understanding of how the database connection is managed. Chunk 0 describes a context manager for handling connections, while Chunk 1 shows a function that establishes a connection with specific settings. These chunks together give a comprehensive view of the connection management process.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.306841968314409,
+        1.3973228936214253,
+        1.0080412058904018,
+        1.004748514040159,
+        1.002558570148803,
+        1.0009378448431563,
+        1.0004698983399494,
+        1.0001850044765692
+      ],
+      "context_chunks": [
+        {
+          "name": "Database",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 9.306841968314409
+        },
+        {
+          "name": "get_connection",
+          "file_path": "core/database.py",
+          "rerank_score": 1.3973228936214253
+        },
+        {
+          "name": "database.py",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0080412058904018
+        },
+        {
+          "name": "init_database",
+          "file_path": "init_db.py",
+          "rerank_score": 1.004748514040159
+        },
+        {
+          "name": "find",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.002558570148803
+        },
+        {
+          "name": "where",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0009378448431563
+        },
+        {
+          "name": "get_db",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0004698983399494
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/retrieval_agent.py",
+          "rerank_score": 1.0001850044765692
+        }
+      ],
+      "top_rerank_scores": [
+        9.307,
+        1.397,
+        1.008
+      ],
+      "latency_ms": 7708.9,
+      "recorded_at": "2026-11-28T20:55:20.279825+00:00"
+    },
+    {
+      "query_id": "Q14",
+      "question": "What does the tokenize function return?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide a complete answer to the question about what the 'tokenize' function returns. The only relevant chunk is incomplete and does not specify the return value of the function.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.000778997327858,
+        4.808047047910758,
+        1.2222673178533738,
+        1.0006081852034576,
+        1.0002791873009027,
+        1.0002736802044625,
+        1.0002585471710803,
+        1.0002398632525693
+      ],
+      "context_chunks": [
+        {
+          "name": "tokenize",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 9.000778997327858
+        },
+        {
+          "name": "search",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 4.808047047910758
+        },
+        {
+          "name": "BM25Index",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 1.2222673178533738
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0006081852034576
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0002791873009027
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0002736802044625
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0002585471710803
+        },
+        {
+          "name": "get_query_embedding",
+          "file_path": "core/embedder.py",
+          "rerank_score": 1.0002398632525693
+        }
+      ],
+      "top_rerank_scores": [
+        9.001,
+        4.808,
+        1.222
+      ],
+      "latency_ms": 7081.8,
+      "recorded_at": "2026-11-28T20:55:27.361796+00:00"
+    },
+    {
+      "query_id": "Q15",
+      "question": "How do the ChromaDB and NumPy vector store backends differ?",
+      "category": "Comparative",
+      "strategy": "dense",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about the ChromaDB and NumPy vector store backends, such as their purpose and basic functionality. However, they lack detailed differences in terms of performance, use cases, or specific features that distinguish the two backends.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.987343540701128,
+        9.968097981700767,
+        9.006249544817415,
+        6.3459485653042735,
+        1.8187207012174809,
+        1.4353099795010678,
+        1.0225346520283558,
+        1.0068006464578432
+      ],
+      "context_chunks": [
+        {
+          "name": "vector_store.py",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 9.987343540701128
+        },
+        {
+          "name": "_get_store",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 9.968097981700767
+        },
+        {
+          "name": "NumpyVectorStore",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 9.006249544817415
+        },
+        {
+          "name": "ChromaDBStore",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 6.3459485653042735
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.8187207012174809
+        },
+        {
+          "name": "_embed_and_store",
+          "file_path": "app.py",
+          "rerank_score": 1.4353099795010678
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0225346520283558
+        },
+        {
+          "name": "get_chunks_by_ids",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0068006464578432
+        }
+      ],
+      "top_rerank_scores": [
+        9.987,
+        9.968,
+        9.006
+      ],
+      "latency_ms": 9196.8,
+      "recorded_at": "2026-11-28T20:55:36.558815+00:00"
+    },
+    {
+      "query_id": "Q16",
+      "question": "Does this codebase implement rate limiting?",
+      "category": "Negation",
+      "strategy": "dense",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunk [Chunk 0: rate_limit] directly addresses the question by providing a function that implements rate limiting. It describes a simple rate limiter that limits the number of requests per time window, which is sufficient to confirm the presence of rate limiting in the codebase.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        3.664049751982074,
+        1.001022974717959,
+        1.0008939834740977,
+        1.000665994818976,
+        1.000105657067599,
+        1.0001037823085703,
+        1.0001026703055163,
+        1.000098845645277
+      ],
+      "context_chunks": [
+        {
+          "name": "rate_limit",
+          "file_path": "test_data/rest_api_service/middleware.py",
+          "rerank_score": 3.664049751982074
+        },
+        {
+          "name": "get_recent_traces",
+          "file_path": "core/database.py",
+          "rerank_score": 1.001022974717959
+        },
+        {
+          "name": "get_evaluations",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0008939834740977
+        },
+        {
+          "name": "get_recent_queries",
+          "file_path": "core/database.py",
+          "rerank_score": 1.000665994818976
+        },
+        {
+          "name": "web_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.000105657067599
+        },
+        {
+          "name": "BM25Index",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 1.0001037823085703
+        },
+        {
+          "name": "evaluate_strategy",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0001026703055163
+        },
+        {
+          "name": "reformulate_query",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.000098845645277
+        }
+      ],
+      "top_rerank_scores": [
+        3.664,
+        1.001,
+        1.001
+      ],
+      "latency_ms": 7520.8,
+      "recorded_at": "2026-11-28T20:55:44.079789+00:00"
+    },
+    {
+      "query_id": "Q17",
+      "question": "What happens when the OpenRouter API call fails?",
+      "category": "Error path",
+      "strategy": "dense",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information about what happens when an OpenRouter API call fails. They mostly contain function definitions and configuration settings without addressing error handling or failure scenarios.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.670875113948043,
+        1.6187790251228282,
+        1.220763027757108,
+        1.0981379324039073,
+        1.088547392369923,
+        1.0105538943150019,
+        1.0004291262377052,
+        1.0003766126015516
+      ],
+      "context_chunks": [
+        {
+          "name": "edit .env -> OPENROUTER_API_KEY=...",
+          "file_path": "README.md",
+          "rerank_score": 1.670875113948043
+        },
+        {
+          "name": "llm_documentation_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.6187790251228282
+        },
+        {
+          "name": "chat_completion",
+          "file_path": "core/openrouter.py",
+          "rerank_score": 1.220763027757108
+        },
+        {
+          "name": "chat_with_reasoning",
+          "file_path": "core/openrouter.py",
+          "rerank_score": 1.0981379324039073
+        },
+        {
+          "name": "imports",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.088547392369923
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0105538943150019
+        },
+        {
+          "name": "search_programming_docs",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0004291262377052
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0003766126015516
+        }
+      ],
+      "top_rerank_scores": [
+        1.671,
+        1.619,
+        1.221
+      ],
+      "latency_ms": 8150.2,
+      "recorded_at": "2026-11-28T20:55:52.230202+00:00"
+    },
+    {
+      "query_id": "Q18",
+      "question": "How are configuration values and environment variables loaded?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide information on how configuration values and environment variables are loaded. Only Chunk 0 mentions a config.py file related to configuration via environment variables, but it lacks details on the loading process.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.1709101878033856,
+        1.0002558830736463,
+        1.0001431637860083,
+        1.0001387127275718,
+        1.0001386735768187,
+        1.0001279124284352,
+        1.000123624610036,
+        1.0001219654932072
+      ],
+      "context_chunks": [
+        {
+          "name": "Project structure",
+          "file_path": "README.md",
+          "rerank_score": 1.1709101878033856
+        },
+        {
+          "name": "where",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0002558830736463
+        },
+        {
+          "name": "select_tools_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001431637860083
+        },
+        {
+          "name": "main",
+          "file_path": "test_data/cli_tool/cli.py",
+          "rerank_score": 1.0001387127275718
+        },
+        {
+          "name": "find",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0001386735768187
+        },
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0001279124284352
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.000123624610036
+        },
+        {
+          "name": "cli.py",
+          "file_path": "test_data/cli_tool/cli.py",
+          "rerank_score": 1.0001219654932072
+        }
+      ],
+      "top_rerank_scores": [
+        1.171,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8632.1,
+      "recorded_at": "2026-11-28T20:56:00.868178+00:00"
+    },
+    {
+      "query_id": "Q19",
+      "question": "What testing or evaluation framework is used?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear indication that the 'eval_benchmark.py' script is used as the testing or evaluation framework. It describes the evaluation process, metrics used, and the benchmark setup, which sufficiently answers the developer's question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0982125727536334,
+        1.005077039761967,
+        1.0007114027202142,
+        1.0002290547324773,
+        1.0001338051181385,
+        1.000132569141462,
+        1.0001297366704438,
+        1.000126076799269
+      ],
+      "context_chunks": [
+        {
+          "name": "eval_benchmark.py",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0982125727536334
+        },
+        {
+          "name": "Evaluation highlights",
+          "file_path": "README.md",
+          "rerank_score": 1.005077039761967
+        },
+        {
+          "name": "evaluate_strategy",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0007114027202142
+        },
+        {
+          "name": "Running the 25-query benchmark",
+          "file_path": "README.md",
+          "rerank_score": 1.0002290547324773
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001338051181385
+        },
+        {
+          "name": "check_quality",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.000132569141462
+        },
+        {
+          "name": "reformulate_query",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.0001297366704438
+        },
+        {
+          "name": "execute_retrieval",
+          "file_path": "agent/retrieval_agent.py",
+          "rerank_score": 1.000126076799269
+        }
+      ],
+      "top_rerank_scores": [
+        1.098,
+        1.005,
+        1.001
+      ],
+      "latency_ms": 6769.7,
+      "recorded_at": "2026-11-28T20:56:07.638095+00:00"
+    },
+    {
+      "query_id": "Q20",
+      "question": "How does file upload validation work?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not address file upload validation. They focus on file management, CLI tools, and file searching, but do not provide any information on how to validate file uploads.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.001712695724256,
+        1.0002539652059004,
+        1.0002413220332826,
+        1.0001995928283234,
+        1.0001964458459462,
+        1.0001903587599599,
+        1.0001789797971363,
+        1.000165173282222
+      ],
+      "context_chunks": [
+        {
+          "name": "_ingest_zip",
+          "file_path": "app.py",
+          "rerank_score": 1.001712695724256
+        },
+        {
+          "name": "main",
+          "file_path": "test_data/cli_tool/cli.py",
+          "rerank_score": 1.0002539652059004
+        },
+        {
+          "name": "FileManager",
+          "file_path": "test_data/file_manager/manager.py",
+          "rerank_score": 1.0002413220332826
+        },
+        {
+          "name": "cli.py",
+          "file_path": "test_data/cli_tool/cli.py",
+          "rerank_score": 1.0001995928283234
+        },
+        {
+          "name": "find_files",
+          "file_path": "test_data/cli_tool/file_ops.py",
+          "rerank_score": 1.0001964458459462
+        },
+        {
+          "name": "_parse_single_file",
+          "file_path": "app.py",
+          "rerank_score": 1.0001903587599599
+        },
+        {
+          "name": "search_in_file",
+          "file_path": "test_data/cli_tool/file_ops.py",
+          "rerank_score": 1.0001789797971363
+        },
+        {
+          "name": "validate_record",
+          "file_path": "test_data/data_pipeline/transformers.py",
+          "rerank_score": 1.000165173282222
+        }
+      ],
+      "top_rerank_scores": [
+        1.002,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8063.7,
+      "recorded_at": "2026-11-28T20:56:15.701986+00:00"
+    },
+    {
+      "query_id": "Q21",
+      "question": "What is the purpose of the core module?",
+      "category": "Broad",
+      "strategy": "dense",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks mention the 'core' module in the context of imports but do not provide any information about its purpose or functionality. The chunks lack a description or explanation of what the 'core' module does.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0006312540071107,
+        1.0004859468155056,
+        1.000232308100359,
+        1.0001392398228413,
+        1.0001288559078154,
+        1.0001235802890882,
+        1.0001178765728174,
+        1.0001171186490152
+      ],
+      "context_chunks": [
+        {
+          "name": "imports",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0006312540071107
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0004859468155056
+        },
+        {
+          "name": "Architecture",
+          "file_path": "README.md",
+          "rerank_score": 1.000232308100359
+        },
+        {
+          "name": "query_planner.py",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0001392398228413
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001288559078154
+        },
+        {
+          "name": "retrieval_agent.py",
+          "file_path": "agent/retrieval_agent.py",
+          "rerank_score": 1.0001235802890882
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001178765728174
+        },
+        {
+          "name": "What it does",
+          "file_path": "README.md",
+          "rerank_score": 1.0001171186490152
+        }
+      ],
+      "top_rerank_scores": [
+        1.001,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6572.8,
+      "recorded_at": "2026-11-28T20:56:22.274952+00:00"
+    },
+    {
+      "query_id": "Q22",
+      "question": "How are the database schema and tables created?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about creating database schemas or tables. They are unrelated to the question about database schema and table creation.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0007594991566033,
+        1.0002866469020768,
+        1.0001701805320202,
+        1.000166402541106,
+        1.0001610095712477,
+        1.000158973609126,
+        1.0001548152152735,
+        1.000149398881795
+      ],
+      "context_chunks": [
+        {
+          "name": "Database ORM\\nCustom lightweight ORM for SQLite with model base class, CRUD, and query builder.",
+          "file_path": "test_data/database_orm/README.md",
+          "rerank_score": 1.0007594991566033
+        },
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0002866469020768
+        },
+        {
+          "name": "query_planner.py",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0001701805320202
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.000166402541106
+        },
+        {
+          "name": "What it does",
+          "file_path": "README.md",
+          "rerank_score": 1.0001610095712477
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.000158973609126
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0001548152152735
+        },
+        {
+          "name": "search_programming_docs",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.000149398881795
+        }
+      ],
+      "top_rerank_scores": [
+        1.001,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6918.6,
+      "recorded_at": "2026-11-28T20:56:29.193723+00:00"
+    },
+    {
+      "query_id": "Q23",
+      "question": "Does the project have WebSocket support?",
+      "category": "Negation",
+      "strategy": "dense",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information related to WebSocket support. They focus on query processing, retrieval strategies, and search functionalities, which are unrelated to WebSocket capabilities.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0001501166825535,
+        1.0001458493497883,
+        1.0001441996783509,
+        1.0001351077531784,
+        1.0001281292574764,
+        1.0001181292134658,
+        1.0001177789251814,
+        1.0001148018205173
+      ],
+      "context_chunks": [
+        {
+          "name": "api_query",
+          "file_path": "app.py",
+          "rerank_score": 1.0001501166825535
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001458493497883
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0001441996783509
+        },
+        {
+          "name": "retrieve_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001351077531784
+        },
+        {
+          "name": "llm_documentation_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001281292574764
+        },
+        {
+          "name": "web_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001181292134658
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001177789251814
+        },
+        {
+          "name": "select_tools_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001148018205173
+        }
+      ],
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7322.9,
+      "recorded_at": "2026-11-28T20:56:36.516863+00:00"
+    },
+    {
+      "query_id": "Q24",
+      "question": "What does the rerank function do?",
+      "category": "Lookup",
+      "strategy": "dense",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear explanation of the rerank function, including its purpose, the method it uses (cross-encoder relevance scoring), and its fallback mechanism. The function's role in re-ranking retrieved chunks based on their relevance to a query is well-documented.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        6.249651163976388,
+        5.649254923089356,
+        4.266275087694449,
+        3.533811553637027,
+        2.614858600236025,
+        2.522315493326652,
+        1.696651468106991,
+        1.150018414807562
+      ],
+      "context_chunks": [
+        {
+          "name": "rerank",
+          "file_path": "core/reranker.py",
+          "rerank_score": 6.249651163976388
+        },
+        {
+          "name": "train_reranker.py",
+          "file_path": "scripts/train_reranker.py",
+          "rerank_score": 5.649254923089356
+        },
+        {
+          "name": "rerank_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 4.266275087694449
+        },
+        {
+          "name": "reranker.py",
+          "file_path": "core/reranker.py",
+          "rerank_score": 3.533811553637027
+        },
+        {
+          "name": "evaluate_strategy",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 2.614858600236025
+        },
+        {
+          "name": "_rerank_cross_encoder",
+          "file_path": "core/reranker.py",
+          "rerank_score": 2.522315493326652
+        },
+        {
+          "name": "_rerank_llm",
+          "file_path": "core/reranker.py",
+          "rerank_score": 1.696651468106991
+        },
+        {
+          "name": "imports",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.150018414807562
+        }
+      ],
+      "top_rerank_scores": [
+        6.25,
+        5.649,
+        4.266
+      ],
+      "latency_ms": 8550.3,
+      "recorded_at": "2026-11-28T20:56:45.067324+00:00"
+    },
+    {
+      "query_id": "Q25",
+      "question": "How does the web enrichment fallback chain work?",
+      "category": "Architectural",
+      "strategy": "dense",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear explanation of the web enrichment fallback chain. They describe the process of using the Parallel System API for web search and content extraction as the primary method, and the LLM-based documentation retrieval as the fallback. This covers the main components of the enrichment process.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.172939210177814,
+        5.526145196155073,
+        1.1488455615696054,
+        1.0586375963181416,
+        1.0155931683466628,
+        1.0024942375115802,
+        1.001326732819838,
+        1.0010694608523232
+      ],
+      "context_chunks": [
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 9.172939210177814
+        },
+        {
+          "name": "parallel_api.py",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 5.526145196155073
+        },
+        {
+          "name": "web_enrich_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.1488455615696054
+        },
+        {
+          "name": "llm_documentation_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0586375963181416
+        },
+        {
+          "name": "search_programming_docs",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0155931683466628
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0024942375115802
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.001326732819838
+        },
+        {
+          "name": "PipelineState",
+          "file_path": "agent/states.py",
+          "rerank_score": 1.0010694608523232
+        }
+      ],
+      "top_rerank_scores": [
+        9.173,
+        5.526,
+        1.149
+      ],
+      "latency_ms": 7913.2,
+      "recorded_at": "2026-11-28T20:56:52.980763+00:00"
+    },
+    {
+      "query_id": "Q1",
+      "question": "How does the application initialize?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information about the application's initialization process. They mostly contain unrelated function definitions and parsing logic.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0007032990134017,
+        1.0006960996285927,
+        1.000435187972303,
+        1.00040531979527,
+        1.0003401484238936,
+        1.00033336321541,
+        1.0003288075325123,
+        1.0002907290637695
+      ],
+      "context_chunks": [
+        {
+          "name": "_parse_javascript_fallback",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0007032990134017
+        },
+        {
+          "name": "_extract_function_chunk",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0006960996285927
+        },
+        {
+          "name": "formatTime",
+          "file_path": "static/js/main.js",
+          "rerank_score": 1.000435187972303
+        },
+        {
+          "name": "_ts_extract_function",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.00040531979527
+        },
+        {
+          "name": "app.py",
+          "file_path": "test_data/flask_todo_app/app.py",
+          "rerank_score": 1.0003401484238936
+        },
+        {
+          "name": "app.py",
+          "file_path": "app.py",
+          "rerank_score": 1.00033336321541
+        },
+        {
+          "name": "_walk",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0003288075325123
+        },
+        {
+          "name": "database.py",
+          "file_path": "test_data/flask_todo_app/database.py",
+          "rerank_score": 1.0002907290637695
+        }
+      ],
+      "top_rerank_scores": [
+        1.001,
+        1.001,
+        1.0
+      ],
+      "latency_ms": 8457.0,
+      "recorded_at": "2026-11-28T20:57:01.437929+00:00"
+    },
+    {
+      "query_id": "Q2",
+      "question": "What does the process_query function do?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunk provides a partial description of the 'process_query' function, mentioning its role in executing a pipeline and logging steps, but it is incomplete and lacks details on its implementation and output. The other chunks are unrelated to the function in question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.776488212861633,
+        1.8404301380647274,
+        1.1818350258828447,
+        1.046577052570125,
+        1.0146585447297758,
+        1.0045813210683951,
+        1.0024494382345022,
+        1.0008109622156733
+      ],
+      "context_chunks": [
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 9.776488212861633
+        },
+        {
+          "name": "api_query",
+          "file_path": "app.py",
+          "rerank_score": 1.8404301380647274
+        },
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.1818350258828447
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.046577052570125
+        },
+        {
+          "name": "generation_only_baseline.py",
+          "file_path": "benchmark/generation_only_baseline.py",
+          "rerank_score": 1.0146585447297758
+        },
+        {
+          "name": "eval_benchmark.py",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0045813210683951
+        },
+        {
+          "name": "imports",
+          "file_path": "app.py",
+          "rerank_score": 1.0024494382345022
+        },
+        {
+          "name": "formatJSON",
+          "file_path": "static/js/main.js",
+          "rerank_score": 1.0008109622156733
+        }
+      ],
+      "top_rerank_scores": [
+        9.776,
+        1.84,
+        1.182
+      ],
+      "latency_ms": 6645.8,
+      "recorded_at": "2026-11-28T20:57:08.083909+00:00"
+    },
+    {
+      "query_id": "Q3",
+      "question": "How does the self-correction loop work end-to-end?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide a partial understanding of the self-correction loop, mentioning its purpose and some components like the self_correct_node and _should_retry functions. However, they lack a comprehensive end-to-end explanation of how the loop operates, including how states transition and how the loop integrates with the overall system.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        8.02976918848561,
+        1.8619154404490417,
+        1.0226181203921567,
+        1.0155553889470852,
+        1.0037163359100783,
+        1.002521494884251,
+        1.0018683593759001,
+        1.0009153630643028
+      ],
+      "context_chunks": [
+        {
+          "name": "self_correction.py",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 8.02976918848561
+        },
+        {
+          "name": "orchestrator.py",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.8619154404490417
+        },
+        {
+          "name": "self_correct_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0226181203921567
+        },
+        {
+          "name": "invoke",
+          "file_path": "agent/graph_engine.py",
+          "rerank_score": 1.0155553889470852
+        },
+        {
+          "name": "_should_retry",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0037163359100783
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.002521494884251
+        },
+        {
+          "name": "Architecture",
+          "file_path": "README.md",
+          "rerank_score": 1.0018683593759001
+        },
+        {
+          "name": "imports",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0009153630643028
+        }
+      ],
+      "top_rerank_scores": [
+        8.03,
+        1.862,
+        1.023
+      ],
+      "latency_ms": 7750.6,
+      "recorded_at": "2026-11-28T20:57:15.834725+00:00"
+    },
+    {
+      "query_id": "Q4",
+      "question": "What port does the Flask server run on?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the default port on which a Flask server runs. They only provide setup instructions and unrelated code imports.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.8780547240340546,
+        1.522143228740836,
+        1.4899281955371384,
+        1.3244760209502067,
+        1.3073765125397152,
+        1.2677741869552812,
+        1.2322487269637619,
+        1.157757534399043
+      ],
+      "context_chunks": [
+        {
+          "name": "Setup",
+          "file_path": "test_data/flask_todo_app/README.md",
+          "rerank_score": 1.8780547240340546
+        },
+        {
+          "name": "imports",
+          "file_path": "test_data/flask_todo_app/app.py",
+          "rerank_score": 1.522143228740836
+        },
+        {
+          "name": "Flask Todo App",
+          "file_path": "test_data/flask_todo_app/README.md",
+          "rerank_score": 1.4899281955371384
+        },
+        {
+          "name": "app.py",
+          "file_path": "test_data/flask_todo_app/app.py",
+          "rerank_score": 1.3244760209502067
+        },
+        {
+          "name": "imports",
+          "file_path": "test_data/rest_api_service/app.py",
+          "rerank_score": 1.3073765125397152
+        },
+        {
+          "name": "imports",
+          "file_path": "test_data/rest_api_service/middleware.py",
+          "rerank_score": 1.2677741869552812
+        },
+        {
+          "name": "imports",
+          "file_path": "test_data/flask_todo_app/database.py",
+          "rerank_score": 1.2322487269637619
+        },
+        {
+          "name": "imports",
+          "file_path": "test_data/rest_api_service/auth.py",
+          "rerank_score": 1.157757534399043
+        }
+      ],
+      "top_rerank_scores": [
+        1.878,
+        1.522,
+        1.49
+      ],
+      "latency_ms": 6323.4,
+      "recorded_at": "2026-11-28T20:57:22.158388+00:00"
+    },
+    {
+      "query_id": "Q5",
+      "question": "How does the ingestion pipeline work?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some insight into specific functions related to logging and ingestion from GitHub and ZIP files, but they do not offer a comprehensive overview of the entire ingestion pipeline. The architecture chunk hints at a broader system but is incomplete.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.052275919253704,
+        1.028985077863806,
+        1.014153157198243,
+        1.0100352482466783,
+        1.0071908853237377,
+        1.0040286105539773,
+        1.0039032674802915,
+        1.0014656223366218
+      ],
+      "context_chunks": [
+        {
+          "name": "insert_ingestion_log",
+          "file_path": "core/database.py",
+          "rerank_score": 1.052275919253704
+        },
+        {
+          "name": "get_ingestion_logs",
+          "file_path": "core/database.py",
+          "rerank_score": 1.028985077863806
+        },
+        {
+          "name": "Architecture",
+          "file_path": "README.md",
+          "rerank_score": 1.014153157198243
+        },
+        {
+          "name": "_ingest_github",
+          "file_path": "app.py",
+          "rerank_score": 1.0100352482466783
+        },
+        {
+          "name": "_ingest_zip",
+          "file_path": "app.py",
+          "rerank_score": 1.0071908853237377
+        },
+        {
+          "name": "Running the 25-query benchmark",
+          "file_path": "README.md",
+          "rerank_score": 1.0040286105539773
+        },
+        {
+          "name": "_ingest_paste",
+          "file_path": "app.py",
+          "rerank_score": 1.0039032674802915
+        },
+        {
+          "name": "transformers.py",
+          "file_path": "test_data/data_pipeline/transformers.py",
+          "rerank_score": 1.0014656223366218
+        }
+      ],
+      "top_rerank_scores": [
+        1.052,
+        1.029,
+        1.014
+      ],
+      "latency_ms": 8207.1,
+      "recorded_at": "2026-11-28T20:57:30.365675+00:00"
+    },
+    {
+      "query_id": "Q6",
+      "question": "Where is QUALITY_THRESHOLD defined and what is its value?",
+      "category": "Identifier",
+      "strategy": "bm25",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the definition or value of QUALITY_THRESHOLD. They are unrelated to the query about QUALITY_THRESHOLD.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0395939665848923,
+        1.0009853188278899,
+        1.0003014268057375,
+        1.0002795496296855,
+        1.000214410833927,
+        1.0002110231777557,
+        1.000182657963571,
+        1.0001328075420004
+      ],
+      "context_chunks": [
+        {
+          "name": "stats.py",
+          "file_path": "benchmark/stats.py",
+          "rerank_score": 1.0395939665848923
+        },
+        {
+          "name": "check_quality",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.0009853188278899
+        },
+        {
+          "name": "Running",
+          "file_path": "benchmark/reruns/README.md",
+          "rerank_score": 1.0003014268057375
+        },
+        {
+          "name": "Evaluation highlights",
+          "file_path": "README.md",
+          "rerank_score": 1.0002795496296855
+        },
+        {
+          "name": "run_reruns.py",
+          "file_path": "benchmark/reruns/run_reruns.py",
+          "rerank_score": 1.000214410833927
+        },
+        {
+          "name": "summarize_reruns.py",
+          "file_path": "benchmark/reruns/summarize_reruns.py",
+          "rerank_score": 1.0002110231777557
+        },
+        {
+          "name": "Ingest the target project first (via the web UI or seed scripts), then:",
+          "file_path": "README.md",
+          "rerank_score": 1.000182657963571
+        },
+        {
+          "name": "main",
+          "file_path": "benchmark/reruns/summarize_reruns.py",
+          "rerank_score": 1.0001328075420004
+        }
+      ],
+      "top_rerank_scores": [
+        1.04,
+        1.001,
+        1.0
+      ],
+      "latency_ms": 9299.5,
+      "recorded_at": "2026-11-28T20:57:39.665367+00:00"
+    },
+    {
+      "query_id": "Q7",
+      "question": "What dependencies does the project use?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the project's dependencies. They mostly include function definitions and descriptions unrelated to dependencies.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0005654908102657,
+        1.0003661174551,
+        1.000234834227224,
+        1.0001819009275843,
+        1.0001746030447525,
+        1.0001199395722746,
+        1.0001134365499496,
+        1.0001126772975313
+      ],
+      "context_chunks": [
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0005654908102657
+        },
+        {
+          "name": "main",
+          "file_path": "benchmark/reruns/run_reruns.py",
+          "rerank_score": 1.0003661174551
+        },
+        {
+          "name": "generate",
+          "file_path": "app.py",
+          "rerank_score": 1.000234834227224
+        },
+        {
+          "name": "graph_engine.py",
+          "file_path": "agent/graph_engine.py",
+          "rerank_score": 1.0001819009275843
+        },
+        {
+          "name": "llm_documentation_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001746030447525
+        },
+        {
+          "name": "main",
+          "file_path": "benchmark/reruns/summarize_reruns.py",
+          "rerank_score": 1.0001199395722746
+        },
+        {
+          "name": "main",
+          "file_path": "test_data/cli_tool/cli.py",
+          "rerank_score": 1.0001134365499496
+        },
+        {
+          "name": "web_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001126772975313
+        }
+      ],
+      "top_rerank_scores": [
+        1.001,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8600.2,
+      "recorded_at": "2026-11-28T20:57:48.265746+00:00"
+    },
+    {
+      "query_id": "Q8",
+      "question": "How are errors handled in the API routes?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide information on how errors are handled in the API routes. They mention some functions related to API operations but do not detail error handling mechanisms such as try-except blocks, error messages, or logging strategies.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.181589459259092,
+        1.0346875608369006,
+        1.0333476860783681,
+        1.0287327438198812,
+        1.0115473677230713,
+        1.0046814303640672,
+        1.0042342662008266,
+        1.0028240769545511
+      ],
+      "context_chunks": [
+        {
+          "name": "api_query",
+          "file_path": "app.py",
+          "rerank_score": 1.181589459259092
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0346875608369006
+        },
+        {
+          "name": "api_ingest_status",
+          "file_path": "app.py",
+          "rerank_score": 1.0333476860783681
+        },
+        {
+          "name": "extract_content",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0287327438198812
+        },
+        {
+          "name": "Status",
+          "file_path": "benchmark/reruns/README.md",
+          "rerank_score": 1.0115473677230713
+        },
+        {
+          "name": "deleteProject",
+          "file_path": "static/js/main.js",
+          "rerank_score": 1.0046814303640672
+        },
+        {
+          "name": "chat_completion",
+          "file_path": "core/openrouter.py",
+          "rerank_score": 1.0042342662008266
+        },
+        {
+          "name": "chat_with_reasoning",
+          "file_path": "core/openrouter.py",
+          "rerank_score": 1.0028240769545511
+        }
+      ],
+      "top_rerank_scores": [
+        1.182,
+        1.035,
+        1.033
+      ],
+      "latency_ms": 7756.8,
+      "recorded_at": "2026-11-28T20:57:56.022735+00:00"
+    },
+    {
+      "query_id": "Q9",
+      "question": "What does the check_hallucination function do?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide a partial definition of the check_hallucination function, indicating its purpose to verify claims in a response against a context. However, the full implementation details and the complete return structure are missing, which are crucial for a comprehensive understanding.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        8.857314681492628,
+        6.426206323957658,
+        1.479962221439262,
+        1.2246008161837696,
+        1.1093974228138874,
+        1.0437128367681061,
+        1.0130148062514621,
+        1.0023342751526625
+      ],
+      "context_chunks": [
+        {
+          "name": "check_hallucination",
+          "file_path": "core/hallucination_guard.py",
+          "rerank_score": 8.857314681492628
+        },
+        {
+          "name": "hallucination_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 6.426206323957658
+        },
+        {
+          "name": "AgentState",
+          "file_path": "agent/states.py",
+          "rerank_score": 1.479962221439262
+        },
+        {
+          "name": "hallucination_guard.py",
+          "file_path": "core/hallucination_guard.py",
+          "rerank_score": 1.2246008161837696
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.1093974228138874
+        },
+        {
+          "name": "_compute_confidence",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0437128367681061
+        },
+        {
+          "name": "Code Sage AI: Agentic RAG Code Assistant",
+          "file_path": "README.md",
+          "rerank_score": 1.0130148062514621
+        },
+        {
+          "name": "_build_pipeline",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0023342751526625
+        }
+      ],
+      "top_rerank_scores": [
+        8.857,
+        6.426,
+        1.48
+      ],
+      "latency_ms": 7860.1,
+      "recorded_at": "2026-11-28T20:58:03.883037+00:00"
+    },
+    {
+      "query_id": "Q10",
+      "question": "How does the agent state graph execute its nodes?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some context about the agent state graph and its components, such as the StateGraph engine and node functions. However, they do not specifically explain how the agent state graph executes its nodes. Key details about the execution process, such as the flow of execution, conditions for node transitions, or how nodes interact with each other, are missing.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        4.929293410219348,
+        3.905752229510342,
+        2.446485055840647,
+        1.5616559209809004,
+        1.4011458396808072,
+        1.1444229677713271,
+        1.1056310946530357,
+        1.0612042714658279
+      ],
+      "context_chunks": [
+        {
+          "name": "retrieve_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 4.929293410219348
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 3.905752229510342
+        },
+        {
+          "name": "orchestrator.py",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 2.446485055840647
+        },
+        {
+          "name": "insert_agent_trace",
+          "file_path": "core/database.py",
+          "rerank_score": 1.5616559209809004
+        },
+        {
+          "name": "graph_engine.py",
+          "file_path": "agent/graph_engine.py",
+          "rerank_score": 1.4011458396808072
+        },
+        {
+          "name": "_build_pipeline",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.1444229677713271
+        },
+        {
+          "name": "Architecture",
+          "file_path": "README.md",
+          "rerank_score": 1.1056310946530357
+        },
+        {
+          "name": "_CompiledGraph",
+          "file_path": "agent/graph_engine.py",
+          "rerank_score": 1.0612042714658279
+        }
+      ],
+      "top_rerank_scores": [
+        4.929,
+        3.906,
+        2.446
+      ],
+      "latency_ms": 8047.0,
+      "recorded_at": "2026-11-28T20:58:11.930194+00:00"
+    },
+    {
+      "query_id": "Q11",
+      "question": "List all class definitions and their purposes",
+      "category": "Broad",
+      "strategy": "bm25",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide definitions for two classes, 'Model' and 'UserStore', along with their purposes. However, the information is incomplete as the 'Model' class definition is truncated, and there may be other class definitions not retrieved. Additionally, the purpose of each class is not fully detailed.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0008503605832544,
+        1.0005648979350619,
+        1.0003274869520267,
+        1.0001458127735672,
+        1.0001449162680276,
+        1.0001358690557076,
+        1.0001271796971116,
+        1.0001255513901253
+      ],
+      "context_chunks": [
+        {
+          "name": "Model",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0008503605832544
+        },
+        {
+          "name": "UserStore",
+          "file_path": "test_data/rest_api_service/models.py",
+          "rerank_score": 1.0005648979350619
+        },
+        {
+          "name": "list_users",
+          "file_path": "test_data/rest_api_service/app.py",
+          "rerank_score": 1.0003274869520267
+        },
+        {
+          "name": "generation_only_baseline.py",
+          "file_path": "benchmark/generation_only_baseline.py",
+          "rerank_score": 1.0001458127735672
+        },
+        {
+          "name": "execute_retrieval",
+          "file_path": "agent/retrieval_agent.py",
+          "rerank_score": 1.0001449162680276
+        },
+        {
+          "name": "_parse_javascript_fallback",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0001358690557076
+        },
+        {
+          "name": "states.py",
+          "file_path": "agent/states.py",
+          "rerank_score": 1.0001271796971116
+        },
+        {
+          "name": "_parse_java_like_fallback",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0001255513901253
+        }
+      ],
+      "top_rerank_scores": [
+        1.001,
+        1.001,
+        1.0
+      ],
+      "latency_ms": 8484.2,
+      "recorded_at": "2026-11-28T20:58:20.414605+00:00"
+    },
+    {
+      "query_id": "Q12",
+      "question": "What embedding model is used?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear answer to the question about the embedding model used. They indicate that the default model is 'all-MiniLM-L6-v2', and if a fine-tuned model is available, it is used instead. This information directly addresses the developer's question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.903095666918277,
+        9.895219192413858,
+        9.072984166834514,
+        8.396309532888324,
+        6.950434173410059,
+        1.831220373728942,
+        1.1290983628598004,
+        1.000790289404827
+      ],
+      "context_chunks": [
+        {
+          "name": "embedder.py",
+          "file_path": "core/embedder.py",
+          "rerank_score": 9.903095666918277
+        },
+        {
+          "name": "finetune_embeddings.py",
+          "file_path": "scripts/finetune_embeddings.py",
+          "rerank_score": 9.895219192413858
+        },
+        {
+          "name": "get_embedding",
+          "file_path": "core/embedder.py",
+          "rerank_score": 9.072984166834514
+        },
+        {
+          "name": "_get_model",
+          "file_path": "core/embedder.py",
+          "rerank_score": 8.396309532888324
+        },
+        {
+          "name": "main",
+          "file_path": "scripts/finetune_embeddings.py",
+          "rerank_score": 6.950434173410059
+        },
+        {
+          "name": "get_query_embedding",
+          "file_path": "core/embedder.py",
+          "rerank_score": 1.831220373728942
+        },
+        {
+          "name": "get_code_embedding",
+          "file_path": "core/embedder.py",
+          "rerank_score": 1.1290983628598004
+        },
+        {
+          "name": "_get_cross_encoder",
+          "file_path": "core/reranker.py",
+          "rerank_score": 1.000790289404827
+        }
+      ],
+      "top_rerank_scores": [
+        9.903,
+        9.895,
+        9.073
+      ],
+      "latency_ms": 8137.5,
+      "recorded_at": "2026-11-28T20:58:28.552269+00:00"
+    },
+    {
+      "query_id": "Q13",
+      "question": "How is the database connection managed?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear understanding of how the database connection is managed. They include the use of context managers for handling connections, setting up connection properties, and ensuring proper commit/rollback and closure of connections.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.306841968314409,
+        1.3973228936214253,
+        1.0362145127557754,
+        1.0080412058904018,
+        1.0066280241057723,
+        1.004748514040159,
+        1.002558570148803,
+        1.0019755076333143
+      ],
+      "context_chunks": [
+        {
+          "name": "Database",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 9.306841968314409
+        },
+        {
+          "name": "get_connection",
+          "file_path": "core/database.py",
+          "rerank_score": 1.3973228936214253
+        },
+        {
+          "name": "connection",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0362145127557754
+        },
+        {
+          "name": "database.py",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0080412058904018
+        },
+        {
+          "name": "all",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0066280241057723
+        },
+        {
+          "name": "init_database",
+          "file_path": "init_db.py",
+          "rerank_score": 1.004748514040159
+        },
+        {
+          "name": "find",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.002558570148803
+        },
+        {
+          "name": "delete",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0019755076333143
+        }
+      ],
+      "top_rerank_scores": [
+        9.307,
+        1.397,
+        1.036
+      ],
+      "latency_ms": 7116.6,
+      "recorded_at": "2026-11-28T20:58:35.669025+00:00"
+    },
+    {
+      "query_id": "Q14",
+      "question": "What does the tokenize function return?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunk provides a partial implementation of the 'tokenize' function, but it is incomplete and does not show what the function returns. The chunk cuts off before the return statement, leaving the question unanswered.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.000779209110991,
+        4.8080482263662265,
+        1.2222680414295681,
+        1.1229286885722845,
+        1.0464953292880192,
+        1.04306873381129,
+        1.0291091110616695,
+        1.0089303142452426
+      ],
+      "context_chunks": [
+        {
+          "name": "tokenize",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 9.000779209110991
+        },
+        {
+          "name": "search",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 4.8080482263662265
+        },
+        {
+          "name": "BM25Index",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 1.2222680414295681
+        },
+        {
+          "name": "truncate",
+          "file_path": "static/js/main.js",
+          "rerank_score": 1.1229286885722845
+        },
+        {
+          "name": "confidenceBg",
+          "file_path": "static/js/main.js",
+          "rerank_score": 1.0464953292880192
+        },
+        {
+          "name": "formatTime",
+          "file_path": "static/js/main.js",
+          "rerank_score": 1.04306873381129
+        },
+        {
+          "name": "confidenceColor",
+          "file_path": "static/js/main.js",
+          "rerank_score": 1.0291091110616695
+        },
+        {
+          "name": "formatJSON",
+          "file_path": "static/js/main.js",
+          "rerank_score": 1.0089303142452426
+        }
+      ],
+      "top_rerank_scores": [
+        9.001,
+        4.808,
+        1.222
+      ],
+      "latency_ms": 7311.0,
+      "recorded_at": "2026-11-28T20:58:42.980176+00:00"
+    },
+    {
+      "query_id": "Q15",
+      "question": "How do the ChromaDB and NumPy vector store backends differ?",
+      "category": "Comparative",
+      "strategy": "bm25",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about the vector store backends, mentioning ChromaDB and NumPy, and hint at their configurability and API similarity. However, they lack detailed information on how these backends differ in terms of functionality, performance, or use cases.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.987343540701128,
+        9.968097981700767,
+        7.491738724642208,
+        6.3459485653042735,
+        1.8187207012174809,
+        1.4353099795010678,
+        1.0226576799570777,
+        1.010067194829013
+      ],
+      "context_chunks": [
+        {
+          "name": "vector_store.py",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 9.987343540701128
+        },
+        {
+          "name": "_get_store",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 9.968097981700767
+        },
+        {
+          "name": "Project structure",
+          "file_path": "README.md",
+          "rerank_score": 7.491738724642208
+        },
+        {
+          "name": "ChromaDBStore",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 6.3459485653042735
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.8187207012174809
+        },
+        {
+          "name": "_embed_and_store",
+          "file_path": "app.py",
+          "rerank_score": 1.4353099795010678
+        },
+        {
+          "name": "add_chunks",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0226576799570777
+        },
+        {
+          "name": "get_chunk_by_chromadb_id",
+          "file_path": "core/database.py",
+          "rerank_score": 1.010067194829013
+        }
+      ],
+      "top_rerank_scores": [
+        9.987,
+        9.968,
+        7.492
+      ],
+      "latency_ms": 8727.7,
+      "recorded_at": "2026-11-28T20:58:51.707995+00:00"
+    },
+    {
+      "query_id": "Q16",
+      "question": "Does this codebase implement rate limiting?",
+      "category": "Negation",
+      "strategy": "bm25",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide clear evidence that the codebase implements rate limiting. Chunks mention rate limiting in middleware, a specific rate_limit function, and its integration with a REST API service. This indicates that rate limiting is a feature of the codebase.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        5.099396898545869,
+        3.664045839435289,
+        1.9628038042671396,
+        1.3178708627473725,
+        1.1326664295545708,
+        1.0200967323577592,
+        1.001022974717959,
+        1.0008939800641667
+      ],
+      "context_chunks": [
+        {
+          "name": "middleware.py",
+          "file_path": "test_data/rest_api_service/middleware.py",
+          "rerank_score": 5.099396898545869
+        },
+        {
+          "name": "rate_limit",
+          "file_path": "test_data/rest_api_service/middleware.py",
+          "rerank_score": 3.664045839435289
+        },
+        {
+          "name": "REST API Service\\nUser management API with JWT authentication, rate limiting, and middleware.",
+          "file_path": "test_data/rest_api_service/README.md",
+          "rerank_score": 1.9628038042671396
+        },
+        {
+          "name": "before_request",
+          "file_path": "test_data/rest_api_service/app.py",
+          "rerank_score": 1.3178708627473725
+        },
+        {
+          "name": "Web Scraper\\nConfigurable web scraper with crawling, content extraction, and rate limiting.",
+          "file_path": "test_data/web_scraper/README.md",
+          "rerank_score": 1.1326664295545708
+        },
+        {
+          "name": "imports",
+          "file_path": "test_data/rest_api_service/app.py",
+          "rerank_score": 1.0200967323577592
+        },
+        {
+          "name": "get_recent_traces",
+          "file_path": "core/database.py",
+          "rerank_score": 1.001022974717959
+        },
+        {
+          "name": "get_evaluations",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0008939800641667
+        }
+      ],
+      "top_rerank_scores": [
+        5.099,
+        3.664,
+        1.963
+      ],
+      "latency_ms": 5358.0,
+      "recorded_at": "2026-11-28T20:58:57.066444+00:00"
+    },
+    {
+      "query_id": "Q17",
+      "question": "What happens when the OpenRouter API call fails?",
+      "category": "Error path",
+      "strategy": "bm25",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide information on what happens when an OpenRouter API call fails. They mention prerequisites and setup but do not address error handling or failure scenarios.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.762792133281692,
+        2.9135140583733987,
+        1.670875113948043,
+        1.24111233659559,
+        1.220763027757108,
+        1.0981379324039073,
+        1.0967585807987517,
+        1.05331038903613
+      ],
+      "context_chunks": [
+        {
+          "name": "Status",
+          "file_path": "benchmark/reruns/README.md",
+          "rerank_score": 9.762792133281692
+        },
+        {
+          "name": "openrouter.py",
+          "file_path": "core/openrouter.py",
+          "rerank_score": 2.9135140583733987
+        },
+        {
+          "name": "edit .env -> OPENROUTER_API_KEY=...",
+          "file_path": "README.md",
+          "rerank_score": 1.670875113948043
+        },
+        {
+          "name": "Prerequisites",
+          "file_path": "benchmark/reruns/README.md",
+          "rerank_score": 1.24111233659559
+        },
+        {
+          "name": "chat_completion",
+          "file_path": "core/openrouter.py",
+          "rerank_score": 1.220763027757108
+        },
+        {
+          "name": "chat_with_reasoning",
+          "file_path": "core/openrouter.py",
+          "rerank_score": 1.0981379324039073
+        },
+        {
+          "name": "parallel_api.py",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0967585807987517
+        },
+        {
+          "name": "open http://localhost:5000",
+          "file_path": "README.md",
+          "rerank_score": 1.05331038903613
+        }
+      ],
+      "top_rerank_scores": [
+        9.763,
+        2.914,
+        1.671
+      ],
+      "latency_ms": 6692.9,
+      "recorded_at": "2026-11-28T20:59:03.759521+00:00"
+    },
+    {
+      "query_id": "Q18",
+      "question": "How are configuration values and environment variables loaded?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide information on how configuration values and environment variables are loaded. Only Chunk 0 briefly mentions reading an environment variable using os.getenv, but it lacks detail on the overall process of loading configuration values.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0006232258691412,
+        1.0002521398473248,
+        1.0001812469071714,
+        1.0001792062686599,
+        1.0001387125952872,
+        1.000138577598442,
+        1.0001240315479263,
+        1.0001229439905812
+      ],
+      "context_chunks": [
+        {
+          "name": "Prerequisites",
+          "file_path": "benchmark/reruns/README.md",
+          "rerank_score": 1.0006232258691412
+        },
+        {
+          "name": "_parse_javascript_fallback",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0002521398473248
+        },
+        {
+          "name": "generation_only_baseline.py",
+          "file_path": "benchmark/generation_only_baseline.py",
+          "rerank_score": 1.0001812469071714
+        },
+        {
+          "name": "web_enrich_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001792062686599
+        },
+        {
+          "name": "main",
+          "file_path": "test_data/cli_tool/cli.py",
+          "rerank_score": 1.0001387125952872
+        },
+        {
+          "name": "get_file_stats",
+          "file_path": "test_data/cli_tool/file_ops.py",
+          "rerank_score": 1.000138577598442
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001240315479263
+        },
+        {
+          "name": "parse_file",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0001229439905812
+        }
+      ],
+      "top_rerank_scores": [
+        1.001,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 9165.2,
+      "recorded_at": "2026-11-28T20:59:12.924899+00:00"
+    },
+    {
+      "query_id": "Q19",
+      "question": "What testing or evaluation framework is used?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide sufficient information about the evaluation framework used. Specifically, 'eval_benchmark.py' is mentioned as a tool for systematically comparing retrieval strategies, which aligns with the question about testing or evaluation frameworks.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 18,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.136472839408835,
+        1.0982124337926626,
+        1.09030120590533,
+        1.005133242545288,
+        1.0050770349228582,
+        1.0022392336477894,
+        1.002112323748697,
+        1.0018389378694246
+      ],
+      "context_chunks": [
+        {
+          "name": "evaluation",
+          "file_path": "app.py",
+          "rerank_score": 1.136472839408835
+        },
+        {
+          "name": "eval_benchmark.py",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0982124337926626
+        },
+        {
+          "name": "model.py",
+          "file_path": "test_data/ml_trainer/model.py",
+          "rerank_score": 1.09030120590533
+        },
+        {
+          "name": "insert_evaluation",
+          "file_path": "core/database.py",
+          "rerank_score": 1.005133242545288
+        },
+        {
+          "name": "Evaluation highlights",
+          "file_path": "README.md",
+          "rerank_score": 1.0050770349228582
+        },
+        {
+          "name": "seed_test_data.py",
+          "file_path": "seed_test_data.py",
+          "rerank_score": 1.0022392336477894
+        },
+        {
+          "name": "ML Model Trainer\\nMachine learning training pipeline with multiple model types and evaluation.",
+          "file_path": "test_data/ml_trainer/README.md",
+          "rerank_score": 1.002112323748697
+        },
+        {
+          "name": "generation_only_baseline.py",
+          "file_path": "benchmark/generation_only_baseline.py",
+          "rerank_score": 1.0018389378694246
+        }
+      ],
+      "top_rerank_scores": [
+        1.136,
+        1.098,
+        1.09
+      ],
+      "latency_ms": 8879.6,
+      "recorded_at": "2026-11-28T20:59:21.804647+00:00"
+    },
+    {
+      "query_id": "Q20",
+      "question": "How does file upload validation work?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide information on file upload validation. They mostly pertain to code ingestion and parsing, which are unrelated to the validation process of file uploads.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0023590605440498,
+        1.0017126940912136,
+        1.000463601102147,
+        1.0003341292992218,
+        1.0002481899391065,
+        1.0001961831819008,
+        1.0001685341253457,
+        1.000166339076853
+      ],
+      "context_chunks": [
+        {
+          "name": "api_ingest",
+          "file_path": "app.py",
+          "rerank_score": 1.0023590605440498
+        },
+        {
+          "name": "_ingest_zip",
+          "file_path": "app.py",
+          "rerank_score": 1.0017126940912136
+        },
+        {
+          "name": "Data Pipeline\\nETL pipeline for CSV data processing with validation and enrichment.",
+          "file_path": "test_data/data_pipeline/README.md",
+          "rerank_score": 1.000463601102147
+        },
+        {
+          "name": "_parse_javascript_fallback",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0003341292992218
+        },
+        {
+          "name": "_parse_java_like_fallback",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0002481899391065
+        },
+        {
+          "name": "_extract_function_chunk",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0001961831819008
+        },
+        {
+          "name": "formatTime",
+          "file_path": "static/js/main.js",
+          "rerank_score": 1.0001685341253457
+        },
+        {
+          "name": "_ts_extract_function",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.000166339076853
+        }
+      ],
+      "top_rerank_scores": [
+        1.002,
+        1.002,
+        1.0
+      ],
+      "latency_ms": 8712.2,
+      "recorded_at": "2026-11-28T20:59:30.518599+00:00"
+    },
+    {
+      "query_id": "Q21",
+      "question": "What is the purpose of the core module?",
+      "category": "Broad",
+      "strategy": "bm25",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks primarily contain import statements and do not provide any information about the purpose or functionality of the core module. There is no description or explanation of what the core module does.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 19,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.4257354992568878,
+        1.0019679463893492,
+        1.0018278949910349,
+        1.0014905309923927,
+        1.0012841891830089,
+        1.0012352867929082,
+        1.0009867329554434,
+        1.0009822287381314
+      ],
+      "context_chunks": [
+        {
+          "name": "__init__.py",
+          "file_path": "core/__init__.py",
+          "rerank_score": 1.4257354992568878
+        },
+        {
+          "name": "imports",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0019679463893492
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/retrieval_agent.py",
+          "rerank_score": 1.0018278949910349
+        },
+        {
+          "name": "imports",
+          "file_path": "benchmark/generation_only_baseline.py",
+          "rerank_score": 1.0014905309923927
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.0012841891830089
+        },
+        {
+          "name": "imports",
+          "file_path": "core/reranker.py",
+          "rerank_score": 1.0012352867929082
+        },
+        {
+          "name": "auth.py",
+          "file_path": "test_data/rest_api_service/auth.py",
+          "rerank_score": 1.0009867329554434
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0009822287381314
+        }
+      ],
+      "top_rerank_scores": [
+        1.426,
+        1.002,
+        1.002
+      ],
+      "latency_ms": 7026.9,
+      "recorded_at": "2026-11-28T20:59:37.545640+00:00"
+    },
+    {
+      "query_id": "Q22",
+      "question": "How are the database schema and tables created?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about initializing a database and a connection manager, but they lack specific details about the schema definition and the actual creation of tables. The SCHEMA variable is mentioned but not defined, and there is no information on the structure of the tables or how they are created.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.02722394506967,
+        1.001765019390415,
+        1.0011012176475924,
+        1.0007594991566033,
+        1.000685145720921,
+        1.0006054140524472,
+        1.000521054008225,
+        1.0003366733876577
+      ],
+      "context_chunks": [
+        {
+          "name": "init_database",
+          "file_path": "init_db.py",
+          "rerank_score": 1.02722394506967
+        },
+        {
+          "name": "init_db.py",
+          "file_path": "init_db.py",
+          "rerank_score": 1.001765019390415
+        },
+        {
+          "name": "Database",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0011012176475924
+        },
+        {
+          "name": "Database ORM\\nCustom lightweight ORM for SQLite with model base class, CRUD, and query builder.",
+          "file_path": "test_data/database_orm/README.md",
+          "rerank_score": 1.0007594991566033
+        },
+        {
+          "name": "database.py",
+          "file_path": "test_data/flask_todo_app/database.py",
+          "rerank_score": 1.000685145720921
+        },
+        {
+          "name": "database.py",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0006054140524472
+        },
+        {
+          "name": "delete",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.000521054008225
+        },
+        {
+          "name": "get_connection",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0003366733876577
+        }
+      ],
+      "top_rerank_scores": [
+        1.027,
+        1.002,
+        1.001
+      ],
+      "latency_ms": 7648.6,
+      "recorded_at": "2026-11-28T20:59:45.194401+00:00"
+    },
+    {
+      "query_id": "Q23",
+      "question": "Does the project have WebSocket support?",
+      "category": "Negation",
+      "strategy": "bm25",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks are entirely focused on database operations and ORM model definitions, with no mention of WebSocket support or related networking features.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 12,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0001045175013212,
+        1.00010341280746,
+        1.0001021926260165,
+        1.0001021258895142,
+        1.0001019831128046,
+        1.000101449596545,
+        1.0001005643600231,
+        1.0001002350844306
+      ],
+      "context_chunks": [
+        {
+          "name": "Model",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0001045175013212
+        },
+        {
+          "name": "create_table",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.00010341280746
+        },
+        {
+          "name": "_insert",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0001021926260165
+        },
+        {
+          "name": "connection",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0001021258895142
+        },
+        {
+          "name": "get_db",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0001019831128046
+        },
+        {
+          "name": "Database",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.000101449596545
+        },
+        {
+          "name": "find",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0001005643600231
+        },
+        {
+          "name": "where",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0001002350844306
+        }
+      ],
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 6764.4,
+      "recorded_at": "2026-11-28T20:59:51.958979+00:00"
+    },
+    {
+      "query_id": "Q24",
+      "question": "What does the rerank function do?",
+      "category": "Lookup",
+      "strategy": "bm25",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear understanding of the rerank function. Chunk 0 explains the primary purpose of the rerank function, which is to re-rank retrieved chunks using cross-encoder relevance scoring, and mentions a fallback to LLM-based scoring. Chunk 1 shows the function being used in a pipeline, and Chunks 3 and 4 provide details on the cross-encoder and LLM fallback methods, respectively. This information collectively gives a comprehensive view of the rerank function's operation.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        6.24965266344549,
+        4.266276079935571,
+        2.614857020586504,
+        2.5223153425481657,
+        1.6966511616310984,
+        1.0002603305171793,
+        1.0002114934012494,
+        1.0001840901873142
+      ],
+      "context_chunks": [
+        {
+          "name": "rerank",
+          "file_path": "core/reranker.py",
+          "rerank_score": 6.24965266344549
+        },
+        {
+          "name": "rerank_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 4.266276079935571
+        },
+        {
+          "name": "evaluate_strategy",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 2.614857020586504
+        },
+        {
+          "name": "_rerank_cross_encoder",
+          "file_path": "core/reranker.py",
+          "rerank_score": 2.5223153425481657
+        },
+        {
+          "name": "_rerank_llm",
+          "file_path": "core/reranker.py",
+          "rerank_score": 1.6966511616310984
+        },
+        {
+          "name": "main",
+          "file_path": "benchmark/reruns/summarize_reruns.py",
+          "rerank_score": 1.0002603305171793
+        },
+        {
+          "name": "generation_only_baseline.py",
+          "file_path": "benchmark/generation_only_baseline.py",
+          "rerank_score": 1.0002114934012494
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0001840901873142
+        }
+      ],
+      "top_rerank_scores": [
+        6.25,
+        4.266,
+        2.615
+      ],
+      "latency_ms": 8583.0,
+      "recorded_at": "2026-11-28T21:00:00.542172+00:00"
+    },
+    {
+      "query_id": "Q25",
+      "question": "How does the web enrichment fallback chain work?",
+      "category": "Architectural",
+      "strategy": "bm25",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear explanation of the web enrichment fallback chain. They describe the process of using the Parallel System API for web search and content extraction as the primary method, and the LLM-based documentation retrieval as the fallback. This covers the main components of the enrichment process.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.172939210177814,
+        5.526145259017224,
+        1.1488455615696054,
+        1.0586375963181416,
+        1.0155931683466628,
+        1.004707957343595,
+        1.0034340555426784,
+        1.0010694608523232
+      ],
+      "context_chunks": [
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 9.172939210177814
+        },
+        {
+          "name": "parallel_api.py",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 5.526145259017224
+        },
+        {
+          "name": "web_enrich_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.1488455615696054
+        },
+        {
+          "name": "llm_documentation_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0586375963181416
+        },
+        {
+          "name": "search_programming_docs",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0155931683466628
+        },
+        {
+          "name": "AgentState",
+          "file_path": "agent/states.py",
+          "rerank_score": 1.004707957343595
+        },
+        {
+          "name": "StateGraph",
+          "file_path": "agent/graph_engine.py",
+          "rerank_score": 1.0034340555426784
+        },
+        {
+          "name": "PipelineState",
+          "file_path": "agent/states.py",
+          "rerank_score": 1.0010694608523232
+        }
+      ],
+      "top_rerank_scores": [
+        9.173,
+        5.526,
+        1.149
+      ],
+      "latency_ms": 8627.6,
+      "recorded_at": "2026-11-28T21:00:09.169926+00:00"
+    },
+    {
+      "query_id": "Q1",
+      "question": "How does the application initialize?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information about the application's initialization process. They focus on query processing, searching, and enrichment, which are unrelated to application initialization.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.037518354306437,
+        1.0006284754335473,
+        1.0004009322963507,
+        1.0003981011571808,
+        1.0003267847085033,
+        1.0003049774824129,
+        1.0002775059847664,
+        1.0002754192271823
+      ],
+      "context_chunks": [
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.037518354306437
+        },
+        {
+          "name": "search_programming_docs",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0006284754335473
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0004009322963507
+        },
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0003981011571808
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0003267847085033
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0003049774824129
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0002775059847664
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0002754192271823
+        }
+      ],
+      "top_rerank_scores": [
+        1.038,
+        1.001,
+        1.0
+      ],
+      "latency_ms": 8364.7,
+      "recorded_at": "2026-11-28T21:00:17.534767+00:00"
+    },
+    {
+      "query_id": "Q2",
+      "question": "What does the process_query function do?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide a partial view of the 'process_query' function, mentioning its purpose and some internal components like LangGraph and StateGraph. However, it lacks detailed information on the function's implementation, parameters, and return values.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.77648784909976,
+        1.4827379062393704,
+        1.1818348559751137,
+        1.1160039244870734,
+        1.0465769641912912,
+        1.0353051771582031,
+        1.028050712792693,
+        1.0184283276602109
+      ],
+      "context_chunks": [
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 9.77648784909976
+        },
+        {
+          "name": "query_planner.py",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.4827379062393704
+        },
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.1818348559751137
+        },
+        {
+          "name": "plan_query_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.1160039244870734
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0465769641912912
+        },
+        {
+          "name": "get_query_embedding",
+          "file_path": "core/embedder.py",
+          "rerank_score": 1.0353051771582031
+        },
+        {
+          "name": "reformulate_query",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.028050712792693
+        },
+        {
+          "name": "What it does",
+          "file_path": "README.md",
+          "rerank_score": 1.0184283276602109
+        }
+      ],
+      "top_rerank_scores": [
+        9.776,
+        1.483,
+        1.182
+      ],
+      "latency_ms": 7671.3,
+      "recorded_at": "2026-11-28T21:00:25.206241+00:00"
+    },
+    {
+      "query_id": "Q3",
+      "question": "How does the self-correction loop work end-to-end?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some insight into the self-correction loop, mentioning its implementation in a 13-state pipeline and a specific node for query reformulation. However, they lack a detailed end-to-end explanation of how the loop operates, including how states transition and how corrections are applied.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        8.02976918848561,
+        1.8619154404490417,
+        1.022618131150215,
+        1.002521494884251,
+        1.0018683558130306,
+        1.0001793013148186,
+        1.0001532950885126,
+        1.000136468612611
+      ],
+      "context_chunks": [
+        {
+          "name": "self_correction.py",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 8.02976918848561
+        },
+        {
+          "name": "orchestrator.py",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.8619154404490417
+        },
+        {
+          "name": "self_correct_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.022618131150215
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.002521494884251
+        },
+        {
+          "name": "Architecture",
+          "file_path": "README.md",
+          "rerank_score": 1.0018683558130306
+        },
+        {
+          "name": "search",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 1.0001793013148186
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0001532950885126
+        },
+        {
+          "name": "BM25Index",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 1.000136468612611
+        }
+      ],
+      "top_rerank_scores": [
+        8.03,
+        1.862,
+        1.023
+      ],
+      "latency_ms": 9125.1,
+      "recorded_at": "2026-11-28T21:00:34.331570+00:00"
+    },
+    {
+      "query_id": "Q4",
+      "question": "What port does the Flask server run on?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the default port on which a Flask server runs. They mostly include setup instructions and import statements without addressing the specific question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.8780547240340546,
+        1.5221433460071725,
+        1.4899293000320153,
+        1.3073765125397152,
+        1.0755903112536516,
+        1.0052174974882686,
+        1.0001371331822835,
+        1.0001103048541675
+      ],
+      "context_chunks": [
+        {
+          "name": "Setup",
+          "file_path": "test_data/flask_todo_app/README.md",
+          "rerank_score": 1.8780547240340546
+        },
+        {
+          "name": "imports",
+          "file_path": "test_data/flask_todo_app/app.py",
+          "rerank_score": 1.5221433460071725
+        },
+        {
+          "name": "Flask Todo App",
+          "file_path": "test_data/flask_todo_app/README.md",
+          "rerank_score": 1.4899293000320153
+        },
+        {
+          "name": "imports",
+          "file_path": "test_data/rest_api_service/app.py",
+          "rerank_score": 1.3073765125397152
+        },
+        {
+          "name": "imports",
+          "file_path": "app.py",
+          "rerank_score": 1.0755903112536516
+        },
+        {
+          "name": "llm_documentation_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0052174974882686
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001371331822835
+        },
+        {
+          "name": "api_query",
+          "file_path": "app.py",
+          "rerank_score": 1.0001103048541675
+        }
+      ],
+      "top_rerank_scores": [
+        1.878,
+        1.522,
+        1.49
+      ],
+      "latency_ms": 7546.7,
+      "recorded_at": "2026-11-28T21:00:41.884013+00:00"
+    },
+    {
+      "query_id": "Q5",
+      "question": "How does the ingestion pipeline work?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about the components and architecture of the ingestion pipeline, such as the Tree-sitter parsing engine and the agent orchestration layer. However, they lack a comprehensive explanation of how the entire ingestion pipeline works, including the flow of data and interactions between components.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.2536200577554553,
+        1.014153130245715,
+        1.007467163601026,
+        1.0040286220747818,
+        1.0008195831028075,
+        1.0006939065727165,
+        1.0005824440775337,
+        1.000424033176871
+      ],
+      "context_chunks": [
+        {
+          "name": "What it does",
+          "file_path": "README.md",
+          "rerank_score": 1.2536200577554553
+        },
+        {
+          "name": "Architecture",
+          "file_path": "README.md",
+          "rerank_score": 1.014153130245715
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.007467163601026
+        },
+        {
+          "name": "Running the 25-query benchmark",
+          "file_path": "README.md",
+          "rerank_score": 1.0040286220747818
+        },
+        {
+          "name": "PipelineState",
+          "file_path": "agent/states.py",
+          "rerank_score": 1.0008195831028075
+        },
+        {
+          "name": "multi_hop_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0006939065727165
+        },
+        {
+          "name": "retrieve_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0005824440775337
+        },
+        {
+          "name": "select_tools_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.000424033176871
+        }
+      ],
+      "top_rerank_scores": [
+        1.254,
+        1.014,
+        1.007
+      ],
+      "latency_ms": 8567.0,
+      "recorded_at": "2026-11-28T21:00:50.451216+00:00"
+    },
+    {
+      "query_id": "Q6",
+      "question": "Where is QUALITY_THRESHOLD defined and what is its value?",
+      "category": "Identifier",
+      "strategy": "hybrid",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the definition or value of QUALITY_THRESHOLD. They focus on quality evaluation functions and strategies but do not mention the specific variable in question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0395939665848923,
+        1.0029364155056228,
+        1.0009853188278899,
+        1.0005269307889348,
+        1.0004614442574622,
+        1.000182657963571,
+        1.000105516196605,
+        1.0001050988188391
+      ],
+      "context_chunks": [
+        {
+          "name": "stats.py",
+          "file_path": "benchmark/stats.py",
+          "rerank_score": 1.0395939665848923
+        },
+        {
+          "name": "quality_check_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0029364155056228
+        },
+        {
+          "name": "check_quality",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.0009853188278899
+        },
+        {
+          "name": "_recording_check_quality",
+          "file_path": "benchmark/reruns/run_reruns.py",
+          "rerank_score": 1.0005269307889348
+        },
+        {
+          "name": "evaluate_strategy",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0004614442574622
+        },
+        {
+          "name": "Ingest the target project first (via the web UI or seed scripts), then:",
+          "file_path": "README.md",
+          "rerank_score": 1.000182657963571
+        },
+        {
+          "name": "finetune_embeddings.py",
+          "file_path": "scripts/finetune_embeddings.py",
+          "rerank_score": 1.000105516196605
+        },
+        {
+          "name": "imports",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0001050988188391
+        }
+      ],
+      "top_rerank_scores": [
+        1.04,
+        1.003,
+        1.001
+      ],
+      "latency_ms": 8790.2,
+      "recorded_at": "2026-11-28T21:00:59.241613+00:00"
+    },
+    {
+      "query_id": "Q7",
+      "question": "What dependencies does the project use?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about the project's dependencies. They mostly include function definitions and imports unrelated to dependency management.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0005654908102657,
+        1.000487910998404,
+        1.0002311950968625,
+        1.000128365304893,
+        1.0001249752416166,
+        1.0001199395722746,
+        1.0001134365499496,
+        1.0001134144833432
+      ],
+      "context_chunks": [
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0005654908102657
+        },
+        {
+          "name": "main",
+          "file_path": "benchmark/generation_only_baseline.py",
+          "rerank_score": 1.000487910998404
+        },
+        {
+          "name": "imports",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0002311950968625
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.000128365304893
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0001249752416166
+        },
+        {
+          "name": "main",
+          "file_path": "benchmark/reruns/summarize_reruns.py",
+          "rerank_score": 1.0001199395722746
+        },
+        {
+          "name": "main",
+          "file_path": "test_data/cli_tool/cli.py",
+          "rerank_score": 1.0001134365499496
+        },
+        {
+          "name": "search_programming_docs",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001134144833432
+        }
+      ],
+      "top_rerank_scores": [
+        1.001,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8709.8,
+      "recorded_at": "2026-11-28T21:01:07.951663+00:00"
+    },
+    {
+      "query_id": "Q8",
+      "question": "How are errors handled in the API routes?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide information on how errors are handled in the API routes. They mention some functions related to API operations but do not include error handling mechanisms or examples.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.1815894168383283,
+        1.0346875278837788,
+        1.0287327028486115,
+        1.0022693992576552,
+        1.001481094070211,
+        1.0005236707040666,
+        1.0002497600883005,
+        1.0001926395232246
+      ],
+      "context_chunks": [
+        {
+          "name": "api_query",
+          "file_path": "app.py",
+          "rerank_score": 1.1815894168383283
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0346875278837788
+        },
+        {
+          "name": "extract_content",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0287327028486115
+        },
+        {
+          "name": "api_query_trace",
+          "file_path": "app.py",
+          "rerank_score": 1.0022693992576552
+        },
+        {
+          "name": "web_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.001481094070211
+        },
+        {
+          "name": "search_programming_docs",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0005236707040666
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0002497600883005
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001926395232246
+        }
+      ],
+      "top_rerank_scores": [
+        1.182,
+        1.035,
+        1.029
+      ],
+      "latency_ms": 8377.1,
+      "recorded_at": "2026-11-28T21:01:16.328935+00:00"
+    },
+    {
+      "query_id": "Q9",
+      "question": "What does the check_hallucination function do?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.5,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide a partial understanding of the check_hallucination function. Chunk 0 gives a brief description of its purpose and return values, but it is incomplete and lacks details on the implementation and how claims are verified. Other chunks mention related concepts but do not add substantial information about the function itself.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        8.857314681492628,
+        6.426206323957658,
+        1.2246008161837696,
+        1.1093974228138874,
+        1.0047087876059835,
+        1.0021793931120144,
+        1.0001720913143328,
+        1.0001280332506746
+      ],
+      "context_chunks": [
+        {
+          "name": "check_hallucination",
+          "file_path": "core/hallucination_guard.py",
+          "rerank_score": 8.857314681492628
+        },
+        {
+          "name": "hallucination_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 6.426206323957658
+        },
+        {
+          "name": "hallucination_guard.py",
+          "file_path": "core/hallucination_guard.py",
+          "rerank_score": 1.2246008161837696
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.1093974228138874
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0047087876059835
+        },
+        {
+          "name": "Architecture",
+          "file_path": "README.md",
+          "rerank_score": 1.0021793931120144
+        },
+        {
+          "name": "reformulate_query",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.0001720913143328
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001280332506746
+        }
+      ],
+      "top_rerank_scores": [
+        8.857,
+        6.426,
+        1.225
+      ],
+      "latency_ms": 9130.0,
+      "recorded_at": "2026-11-28T21:01:25.459101+00:00"
+    },
+    {
+      "query_id": "Q10",
+      "question": "How does the agent state graph execute its nodes?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.4,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some context about the StateGraph and its nodes, but they do not explain how the agent state graph executes its nodes. The process of execution, such as the order of execution, conditions for execution, or how transitions between nodes occur, is not detailed.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        4.929293410219348,
+        3.905752229510342,
+        1.6002042711125122,
+        1.4011458396808072,
+        1.1444229677713271,
+        1.06743875624807,
+        1.0581349594516234,
+        1.0412570277057691
+      ],
+      "context_chunks": [
+        {
+          "name": "retrieve_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 4.929293410219348
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 3.905752229510342
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.6002042711125122
+        },
+        {
+          "name": "graph_engine.py",
+          "file_path": "agent/graph_engine.py",
+          "rerank_score": 1.4011458396808072
+        },
+        {
+          "name": "_build_pipeline",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.1444229677713271
+        },
+        {
+          "name": "select_tools_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.06743875624807
+        },
+        {
+          "name": "plan_query_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0581349594516234
+        },
+        {
+          "name": "self_correct_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0412570277057691
+        }
+      ],
+      "top_rerank_scores": [
+        4.929,
+        3.906,
+        1.6
+      ],
+      "latency_ms": 8213.7,
+      "recorded_at": "2026-11-28T21:01:33.673030+00:00"
+    },
+    {
+      "query_id": "Q11",
+      "question": "List all class definitions and their purposes",
+      "category": "Broad",
+      "strategy": "hybrid",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks provide some information about extracting class definitions from code, but they do not list any specific class definitions or their purposes. The chunks focus on parsing and extracting code structures rather than providing a list of classes and their descriptions.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0004181415638103,
+        1.0001857919687793,
+        1.0001358690557076,
+        1.0001255513901253,
+        1.0001152342113888,
+        1.0001114743465207,
+        1.0001091675139733,
+        1.0001044896958353
+      ],
+      "context_chunks": [
+        {
+          "name": "_ts_extract_class",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0004181415638103
+        },
+        {
+          "name": "_extract_class_chunk",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0001857919687793
+        },
+        {
+          "name": "_parse_javascript_fallback",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0001358690557076
+        },
+        {
+          "name": "_parse_java_like_fallback",
+          "file_path": "core/code_parser.py",
+          "rerank_score": 1.0001255513901253
+        },
+        {
+          "name": "finetune_embeddings.py",
+          "file_path": "scripts/finetune_embeddings.py",
+          "rerank_score": 1.0001152342113888
+        },
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0001114743465207
+        },
+        {
+          "name": "all",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0001091675139733
+        },
+        {
+          "name": "main",
+          "file_path": "test_data/cli_tool/cli.py",
+          "rerank_score": 1.0001044896958353
+        }
+      ],
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 11201.5,
+      "recorded_at": "2026-11-28T21:01:44.874736+00:00"
+    },
+    {
+      "query_id": "Q12",
+      "question": "What embedding model is used?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide sufficient information about the embedding model used. Chunk 0 and Chunk 1 clearly indicate that the 'all-MiniLM-L6-v2' model is used as the default embedding model, and it is fine-tuned for specific tasks. This answers the developer's question directly.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.903095666918277,
+        9.895219439322036,
+        1.831220373728942,
+        1.2777745771323397,
+        1.1049144197980982,
+        1.0499821148516921,
+        1.0420601186527336,
+        1.0098468472331539
+      ],
+      "context_chunks": [
+        {
+          "name": "embedder.py",
+          "file_path": "core/embedder.py",
+          "rerank_score": 9.903095666918277
+        },
+        {
+          "name": "finetune_embeddings.py",
+          "file_path": "scripts/finetune_embeddings.py",
+          "rerank_score": 9.895219439322036
+        },
+        {
+          "name": "get_query_embedding",
+          "file_path": "core/embedder.py",
+          "rerank_score": 1.831220373728942
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.2777745771323397
+        },
+        {
+          "name": "_embed_and_store",
+          "file_path": "app.py",
+          "rerank_score": 1.1049144197980982
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0499821148516921
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0420601186527336
+        },
+        {
+          "name": "imports",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0098468472331539
+        }
+      ],
+      "top_rerank_scores": [
+        9.903,
+        9.895,
+        1.831
+      ],
+      "latency_ms": 8683.4,
+      "recorded_at": "2026-11-28T21:01:53.558322+00:00"
+    },
+    {
+      "query_id": "Q13",
+      "question": "How is the database connection managed?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear understanding of how the database connection is managed. Chunk 0 describes a context manager for handling connections, while Chunk 1 shows a function for obtaining a connection with specific settings. These chunks together give a comprehensive view of the connection management process.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.306841968314409,
+        1.3973228936214253,
+        1.0080412058904018,
+        1.004748514040159,
+        1.002558570148803,
+        1.0009378448431563,
+        1.0004698983399494,
+        1.0001850044765692
+      ],
+      "context_chunks": [
+        {
+          "name": "Database",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 9.306841968314409
+        },
+        {
+          "name": "get_connection",
+          "file_path": "core/database.py",
+          "rerank_score": 1.3973228936214253
+        },
+        {
+          "name": "database.py",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0080412058904018
+        },
+        {
+          "name": "init_database",
+          "file_path": "init_db.py",
+          "rerank_score": 1.004748514040159
+        },
+        {
+          "name": "find",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.002558570148803
+        },
+        {
+          "name": "where",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0009378448431563
+        },
+        {
+          "name": "get_db",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0004698983399494
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/retrieval_agent.py",
+          "rerank_score": 1.0001850044765692
+        }
+      ],
+      "top_rerank_scores": [
+        9.307,
+        1.397,
+        1.008
+      ],
+      "latency_ms": 8050.3,
+      "recorded_at": "2026-11-28T21:02:01.608856+00:00"
+    },
+    {
+      "query_id": "Q14",
+      "question": "What does the tokenize function return?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide a complete answer to the question about what the 'tokenize' function returns. Chunk 0 starts to describe the function but is incomplete and does not specify the return value. The other chunks are unrelated to the 'tokenize' function.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.000778997327858,
+        4.808047047910758,
+        1.2222673178533738,
+        1.0006081852034576,
+        1.0002791873009027,
+        1.0002736802044625,
+        1.000258547417643,
+        1.0002398632525693
+      ],
+      "context_chunks": [
+        {
+          "name": "tokenize",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 9.000778997327858
+        },
+        {
+          "name": "search",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 4.808047047910758
+        },
+        {
+          "name": "BM25Index",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 1.2222673178533738
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0006081852034576
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0002791873009027
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0002736802044625
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.000258547417643
+        },
+        {
+          "name": "get_query_embedding",
+          "file_path": "core/embedder.py",
+          "rerank_score": 1.0002398632525693
+        }
+      ],
+      "top_rerank_scores": [
+        9.001,
+        4.808,
+        1.222
+      ],
+      "latency_ms": 7228.7,
+      "recorded_at": "2026-11-28T21:02:08.837729+00:00"
+    },
+    {
+      "query_id": "Q15",
+      "question": "How do the ChromaDB and NumPy vector store backends differ?",
+      "category": "Comparative",
+      "strategy": "hybrid",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear distinction between the ChromaDB and NumPy vector store backends. ChromaDB is described as the default with a focus on cosine similarity search, while NumPy serves as a file-backed fallback. Both backends expose the same public API, which is a crucial piece of information for understanding their differences.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.987343552754288,
+        9.968097981700767,
+        9.006249544817415,
+        7.491738724642208,
+        6.3459485653042735,
+        1.8187207012174809,
+        1.4353099795010678,
+        1.0225346520283558
+      ],
+      "context_chunks": [
+        {
+          "name": "vector_store.py",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 9.987343552754288
+        },
+        {
+          "name": "_get_store",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 9.968097981700767
+        },
+        {
+          "name": "NumpyVectorStore",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 9.006249544817415
+        },
+        {
+          "name": "Project structure",
+          "file_path": "README.md",
+          "rerank_score": 7.491738724642208
+        },
+        {
+          "name": "ChromaDBStore",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 6.3459485653042735
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.8187207012174809
+        },
+        {
+          "name": "_embed_and_store",
+          "file_path": "app.py",
+          "rerank_score": 1.4353099795010678
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0225346520283558
+        }
+      ],
+      "top_rerank_scores": [
+        9.987,
+        9.968,
+        9.006
+      ],
+      "latency_ms": 9293.7,
+      "recorded_at": "2026-11-28T21:02:18.131738+00:00"
+    },
+    {
+      "query_id": "Q16",
+      "question": "Does this codebase implement rate limiting?",
+      "category": "Negation",
+      "strategy": "hybrid",
+      "quality_score": 0.7,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunk 0 contains a function named 'rate_limit' which implements a simple rate limiting mechanism. This directly answers the question about whether the codebase implements rate limiting.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        3.664049751982074,
+        1.001022974717959,
+        1.0008939834740977,
+        1.000515267825862,
+        1.000105657067599,
+        1.0001037823085703,
+        1.0001026703055163,
+        1.000098845645277
+      ],
+      "context_chunks": [
+        {
+          "name": "rate_limit",
+          "file_path": "test_data/rest_api_service/middleware.py",
+          "rerank_score": 3.664049751982074
+        },
+        {
+          "name": "get_recent_traces",
+          "file_path": "core/database.py",
+          "rerank_score": 1.001022974717959
+        },
+        {
+          "name": "get_evaluations",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0008939834740977
+        },
+        {
+          "name": "get_queries_for_project",
+          "file_path": "core/database.py",
+          "rerank_score": 1.000515267825862
+        },
+        {
+          "name": "web_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.000105657067599
+        },
+        {
+          "name": "BM25Index",
+          "file_path": "core/bm25_search.py",
+          "rerank_score": 1.0001037823085703
+        },
+        {
+          "name": "evaluate_strategy",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0001026703055163
+        },
+        {
+          "name": "reformulate_query",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.000098845645277
+        }
+      ],
+      "top_rerank_scores": [
+        3.664,
+        1.001,
+        1.001
+      ],
+      "latency_ms": 7399.9,
+      "recorded_at": "2026-11-28T21:02:25.531837+00:00"
+    },
+    {
+      "query_id": "Q17",
+      "question": "What happens when the OpenRouter API call fails?",
+      "category": "Error path",
+      "strategy": "hybrid",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information about what happens when an OpenRouter API call fails. They mostly describe function signatures and configurations without addressing error handling or failure scenarios.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        2.9135140583733987,
+        1.670875113948043,
+        1.6187790251228282,
+        1.220763027757108,
+        1.0981379324039073,
+        1.0885472669481862,
+        1.0105538943150019,
+        1.0004646580439274
+      ],
+      "context_chunks": [
+        {
+          "name": "openrouter.py",
+          "file_path": "core/openrouter.py",
+          "rerank_score": 2.9135140583733987
+        },
+        {
+          "name": "edit .env -> OPENROUTER_API_KEY=...",
+          "file_path": "README.md",
+          "rerank_score": 1.670875113948043
+        },
+        {
+          "name": "llm_documentation_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.6187790251228282
+        },
+        {
+          "name": "chat_completion",
+          "file_path": "core/openrouter.py",
+          "rerank_score": 1.220763027757108
+        },
+        {
+          "name": "chat_with_reasoning",
+          "file_path": "core/openrouter.py",
+          "rerank_score": 1.0981379324039073
+        },
+        {
+          "name": "imports",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0885472669481862
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0105538943150019
+        },
+        {
+          "name": "web_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0004646580439274
+        }
+      ],
+      "top_rerank_scores": [
+        2.914,
+        1.671,
+        1.619
+      ],
+      "latency_ms": 8466.8,
+      "recorded_at": "2026-11-28T21:02:33.998855+00:00"
+    },
+    {
+      "query_id": "Q18",
+      "question": "How are configuration values and environment variables loaded?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information related to loading configuration values or environment variables. They are focused on database queries and retrieval processes, which are unrelated to the developer's question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0002558842937601,
+        1.0001742951043702,
+        1.000167111650405,
+        1.000159256758469,
+        1.0001530428242742,
+        1.0001431637860083,
+        1.000142684688408,
+        1.0001285659805486
+      ],
+      "context_chunks": [
+        {
+          "name": "where",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0002558842937601
+        },
+        {
+          "name": "plan_query_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001742951043702
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.000167111650405
+        },
+        {
+          "name": "execute_retrieval",
+          "file_path": "agent/retrieval_agent.py",
+          "rerank_score": 1.000159256758469
+        },
+        {
+          "name": "retrieve_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001530428242742
+        },
+        {
+          "name": "select_tools_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001431637860083
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.000142684688408
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001285659805486
+        }
+      ],
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7683.6,
+      "recorded_at": "2026-11-28T21:02:41.682691+00:00"
+    },
+    {
+      "query_id": "Q19",
+      "question": "What testing or evaluation framework is used?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear indication that the 'eval_benchmark.py' script is used as the testing or evaluation framework. It describes the evaluation process, metrics used, and the context in which it operates. This information is sufficient to answer the developer's question.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0982125727536334,
+        1.005077039761967,
+        1.0007114027202142,
+        1.0001347253624593,
+        1.0001338051181385,
+        1.000132569141462,
+        1.0001297366704438,
+        1.000126076799269
+      ],
+      "context_chunks": [
+        {
+          "name": "eval_benchmark.py",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0982125727536334
+        },
+        {
+          "name": "Evaluation highlights",
+          "file_path": "README.md",
+          "rerank_score": 1.005077039761967
+        },
+        {
+          "name": "evaluate_strategy",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0007114027202142
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001347253624593
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001338051181385
+        },
+        {
+          "name": "check_quality",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.000132569141462
+        },
+        {
+          "name": "reformulate_query",
+          "file_path": "agent/self_correction.py",
+          "rerank_score": 1.0001297366704438
+        },
+        {
+          "name": "execute_retrieval",
+          "file_path": "agent/retrieval_agent.py",
+          "rerank_score": 1.000126076799269
+        }
+      ],
+      "top_rerank_scores": [
+        1.098,
+        1.005,
+        1.001
+      ],
+      "latency_ms": 7685.9,
+      "recorded_at": "2026-11-28T21:02:49.368822+00:00"
+    },
+    {
+      "query_id": "Q20",
+      "question": "How does file upload validation work?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.2,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any information on file upload validation. They focus on file ingestion, directory management, and command-line tools, which are not directly related to the validation process of file uploads.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.001712695724256,
+        1.0002539652059004,
+        1.0002413220332826,
+        1.0002189419398686,
+        1.0001995928283234,
+        1.0001964458459462,
+        1.0001789797971363,
+        1.0001651737547785
+      ],
+      "context_chunks": [
+        {
+          "name": "_ingest_zip",
+          "file_path": "app.py",
+          "rerank_score": 1.001712695724256
+        },
+        {
+          "name": "main",
+          "file_path": "test_data/cli_tool/cli.py",
+          "rerank_score": 1.0002539652059004
+        },
+        {
+          "name": "FileManager",
+          "file_path": "test_data/file_manager/manager.py",
+          "rerank_score": 1.0002413220332826
+        },
+        {
+          "name": "_ingest_directory",
+          "file_path": "app.py",
+          "rerank_score": 1.0002189419398686
+        },
+        {
+          "name": "cli.py",
+          "file_path": "test_data/cli_tool/cli.py",
+          "rerank_score": 1.0001995928283234
+        },
+        {
+          "name": "find_files",
+          "file_path": "test_data/cli_tool/file_ops.py",
+          "rerank_score": 1.0001964458459462
+        },
+        {
+          "name": "search_in_file",
+          "file_path": "test_data/cli_tool/file_ops.py",
+          "rerank_score": 1.0001789797971363
+        },
+        {
+          "name": "validate_record",
+          "file_path": "test_data/data_pipeline/transformers.py",
+          "rerank_score": 1.0001651737547785
+        }
+      ],
+      "top_rerank_scores": [
+        1.002,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 8250.9,
+      "recorded_at": "2026-11-28T21:02:57.619923+00:00"
+    },
+    {
+      "query_id": "Q21",
+      "question": "What is the purpose of the core module?",
+      "category": "Broad",
+      "strategy": "hybrid",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide any specific information about the purpose of the 'core' module. They only list imports and mention some components without detailing the core module's purpose.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0006312540071107,
+        1.0004859468155056,
+        1.000232308100359,
+        1.0001459065271985,
+        1.0001392398228413,
+        1.0001288559078154,
+        1.0001235802890882,
+        1.0001178765728174
+      ],
+      "context_chunks": [
+        {
+          "name": "imports",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.0006312540071107
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0004859468155056
+        },
+        {
+          "name": "Architecture",
+          "file_path": "README.md",
+          "rerank_score": 1.000232308100359
+        },
+        {
+          "name": "parallel_api.py",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001459065271985
+        },
+        {
+          "name": "query_planner.py",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0001392398228413
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001288559078154
+        },
+        {
+          "name": "retrieval_agent.py",
+          "file_path": "agent/retrieval_agent.py",
+          "rerank_score": 1.0001235802890882
+        },
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001178765728174
+        }
+      ],
+      "top_rerank_scores": [
+        1.001,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 9188.1,
+      "recorded_at": "2026-11-28T21:03:06.808260+00:00"
+    },
+    {
+      "query_id": "Q22",
+      "question": "How are the database schema and tables created?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.3,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not provide a complete explanation of how the database schema and tables are created. Chunk 0 hints at a table creation method but is incomplete, and the other chunks are unrelated to schema creation.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        4.41593698095414,
+        1.0009664704202392,
+        1.0008972912499405,
+        1.0007594991566033,
+        1.0002866469020768,
+        1.0002187689178565,
+        1.0001701805320202,
+        1.000158973609126
+      ],
+      "context_chunks": [
+        {
+          "name": "create_table",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 4.41593698095414
+        },
+        {
+          "name": "find",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0009664704202392
+        },
+        {
+          "name": "where",
+          "file_path": "test_data/database_orm/orm.py",
+          "rerank_score": 1.0008972912499405
+        },
+        {
+          "name": "Database ORM\\nCustom lightweight ORM for SQLite with model base class, CRUD, and query builder.",
+          "file_path": "test_data/database_orm/README.md",
+          "rerank_score": 1.0007594991566033
+        },
+        {
+          "name": "plan_query",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0002866469020768
+        },
+        {
+          "name": "get_queries_for_project",
+          "file_path": "core/database.py",
+          "rerank_score": 1.0002187689178565
+        },
+        {
+          "name": "query_planner.py",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0001701805320202
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.000158973609126
+        }
+      ],
+      "top_rerank_scores": [
+        4.416,
+        1.001,
+        1.001
+      ],
+      "latency_ms": 8939.4,
+      "recorded_at": "2026-11-28T21:03:15.747918+00:00"
+    },
+    {
+      "query_id": "Q23",
+      "question": "Does the project have WebSocket support?",
+      "category": "Negation",
+      "strategy": "hybrid",
+      "quality_score": 0.0,
+      "is_sufficient": false,
+      "judge_reasoning": "The retrieved chunks do not contain any information about WebSocket support in the project. They primarily focus on API queries, search functionalities, and documentation retrieval, none of which are related to WebSocket capabilities.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        1.0001501166825535,
+        1.0001459059706195,
+        1.0001458493497883,
+        1.0001441996783509,
+        1.0001281292574764,
+        1.0001181292134658,
+        1.0001177788128603,
+        1.0001148018205173
+      ],
+      "context_chunks": [
+        {
+          "name": "api_query",
+          "file_path": "app.py",
+          "rerank_score": 1.0001501166825535
+        },
+        {
+          "name": "parallel_api.py",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001459059706195
+        },
+        {
+          "name": "process_query",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001458493497883
+        },
+        {
+          "name": "search",
+          "file_path": "core/vector_store.py",
+          "rerank_score": 1.0001441996783509
+        },
+        {
+          "name": "llm_documentation_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001281292574764
+        },
+        {
+          "name": "web_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0001181292134658
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001177788128603
+        },
+        {
+          "name": "select_tools_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.0001148018205173
+        }
+      ],
+      "top_rerank_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "latency_ms": 7633.6,
+      "recorded_at": "2026-11-28T21:03:23.381737+00:00"
+    },
+    {
+      "query_id": "Q24",
+      "question": "What does the rerank function do?",
+      "category": "Lookup",
+      "strategy": "hybrid",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear explanation of the rerank function, including its purpose, the method it uses (cross-encoder relevance scoring), and its fallback mechanism. The function's role in re-ranking retrieved chunks based on their relevance to a query is well-documented.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        6.249651163976388,
+        5.649254923089356,
+        4.266275087694449,
+        3.533811553637027,
+        2.614858600236025,
+        2.522315493326652,
+        1.696651468106991,
+        1.150018414807562
+      ],
+      "context_chunks": [
+        {
+          "name": "rerank",
+          "file_path": "core/reranker.py",
+          "rerank_score": 6.249651163976388
+        },
+        {
+          "name": "train_reranker.py",
+          "file_path": "scripts/train_reranker.py",
+          "rerank_score": 5.649254923089356
+        },
+        {
+          "name": "rerank_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 4.266275087694449
+        },
+        {
+          "name": "reranker.py",
+          "file_path": "core/reranker.py",
+          "rerank_score": 3.533811553637027
+        },
+        {
+          "name": "evaluate_strategy",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 2.614858600236025
+        },
+        {
+          "name": "_rerank_cross_encoder",
+          "file_path": "core/reranker.py",
+          "rerank_score": 2.522315493326652
+        },
+        {
+          "name": "_rerank_llm",
+          "file_path": "core/reranker.py",
+          "rerank_score": 1.696651468106991
+        },
+        {
+          "name": "imports",
+          "file_path": "eval_benchmark.py",
+          "rerank_score": 1.150018414807562
+        }
+      ],
+      "top_rerank_scores": [
+        6.25,
+        5.649,
+        4.266
+      ],
+      "latency_ms": 9356.4,
+      "recorded_at": "2026-11-28T21:03:32.738567+00:00"
+    },
+    {
+      "query_id": "Q25",
+      "question": "How does the web enrichment fallback chain work?",
+      "category": "Architectural",
+      "strategy": "hybrid",
+      "quality_score": 0.8,
+      "is_sufficient": true,
+      "judge_reasoning": "The retrieved chunks provide a clear explanation of the web enrichment fallback chain. They describe the process of using the Parallel System API for web search and content extraction as the primary method, and the LLM-based documentation retrieval as the fallback. This covers the main components of the enrichment process.",
+      "judge_fallback": false,
+      "error": null,
+      "chunks_retrieved": 20,
+      "chunks_after_rerank": 8,
+      "context_rerank_scores": [
+        9.172939210177814,
+        5.526145196155073,
+        1.1488455615696054,
+        1.0586375963181416,
+        1.0155931683466628,
+        1.0024942375115802,
+        1.001326732819838,
+        1.0010694608523232
+      ],
+      "context_chunks": [
+        {
+          "name": "enrichment_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 9.172939210177814
+        },
+        {
+          "name": "parallel_api.py",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 5.526145196155073
+        },
+        {
+          "name": "web_enrich_node",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.1488455615696054
+        },
+        {
+          "name": "llm_documentation_search",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0586375963181416
+        },
+        {
+          "name": "search_programming_docs",
+          "file_path": "core/parallel_api.py",
+          "rerank_score": 1.0155931683466628
+        },
+        {
+          "name": "_fallback_plan",
+          "file_path": "agent/query_planner.py",
+          "rerank_score": 1.0024942375115802
+        },
+        {
+          "name": "imports",
+          "file_path": "agent/orchestrator.py",
+          "rerank_score": 1.001326732819838
+        },
+        {
+          "name": "PipelineState",
+          "file_path": "agent/states.py",
+          "rerank_score": 1.0010694608523232
+        }
+      ],
+      "top_rerank_scores": [
+        9.173,
+        5.526,
+        1.149
+      ],
+      "latency_ms": 9063.8,
+      "recorded_at": "2026-11-28T21:03:41.808760+00:00"
+    }
+  ]
+}
